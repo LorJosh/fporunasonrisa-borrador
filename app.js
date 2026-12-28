@@ -64,39 +64,40 @@ const SCENES = [
     mp4: 'assets/videos/clip-comedor.mp4',
     poster: 'https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp',
     posClass: 'hero-canvas__video--s0',
-    title: '18\u00A0años caminando junto a Bahía Málaga.',
-    lead: 'Acompañamos a 141\u00A0niños del Pacífico colombiano con alimentación diaria, educación, salud y vivienda digna.'
+    title: '18\u00A0años en Bahía Málaga.',
+    lead: '141\u00A0niños con alimentación diaria, educación, salud y hogar digno.'
   },
   {
     webm: 'assets/videos/clip-territorio.webm',
     mp4: 'assets/videos/clip-territorio.mp4',
     poster: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/banner3.webp',
     posClass: 'hero-canvas__video--s1',
-    title: 'Comunidades que lideran su propio cambio.',
-    lead: 'Trabajo articulado donde las familias aportan sus saberes, su tierra y su esfuerzo colectivo.'
+    title: 'Familias que lideran el cambio.',
+    lead: '4\u00A0comunidades del Pacífico trabajando juntas desde 2008.'
   },
   {
     webm: 'assets/videos/clip-brigada-medica.webm',
     mp4: 'assets/videos/clip-brigada-medica.mp4',
     poster: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/02-1.webp',
     posClass: 'hero-canvas__video--s2',
-    title: 'Salud que cruza la bahía y conecta a distancia.',
-    lead: '5\u00A0brigadas médicas integrales junto a la Armada Nacional y consultas virtuales todo el año.'
+    title: 'Salud que cruza la bahía.',
+    lead: '5\u00A0brigadas presenciales en lancha y telemedicina todo el año.'
   },
   {
     webm: 'assets/videos/clip-viviendas.webm',
     mp4: 'assets/videos/clip-viviendas.mp4',
     poster: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp',
     posClass: 'hero-canvas__video--s3',
-    title: '8\u00A0hogares seguros rumbo a 75\u00A0familias.',
-    lead: 'Reemplazamos madera húmeda y pisos de tierra por viviendas dignas en Bahía Málaga.'
+    title: '8\u00A0de 75\u00A0hogares seguros.',
+    lead: 'Transformamos madera húmeda y tierra en viviendas dignas.'
   }
 ];
 
+const heroStage = document.getElementById('heroStage');
 const heroTitle = document.getElementById('hero-heading');
 const heroLead = document.getElementById('heroSceneLead');
 const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
-const dotBtns = Array.from(document.querySelectorAll('.hero-dot'));
+const storyBars = Array.from(document.querySelectorAll('.story-bar'));
 let activeScene = 0;
 let sceneTimer = null;
 
@@ -107,14 +108,14 @@ function switchScene(idx, swapVideo = true) {
   if (heroTitle) heroTitle.textContent = s.title;
   if (heroLead) heroLead.textContent = s.lead;
 
-  chapterBtns.forEach((b, i) => {
-    b.classList.remove('is-active');
-    void b.offsetWidth;
-    if (i === idx) b.classList.add('is-active');
-  });
-  dotBtns.forEach((b, i) => {
-    b.classList.toggle('is-active', i === idx);
-    b.setAttribute('aria-selected', String(i === idx));
+  [chapterBtns, storyBars].forEach((group) => {
+    group.forEach((b, i) => {
+      b.classList.remove('is-active', 'is-done');
+      void b.offsetWidth;
+      if (i < idx) b.classList.add('is-done');
+      if (i === idx) b.classList.add('is-active');
+      if (b.getAttribute('role') === 'tab') b.setAttribute('aria-selected', String(i === idx));
+    });
   });
 
   if (swapVideo && heroVideo) {
@@ -145,6 +146,25 @@ document.querySelectorAll('[data-scene]').forEach((b) => {
     startRotation();
   });
 });
+
+// Touch swipe left/right on Mobile Cinema Hero (Stories UX)
+if (heroStage) {
+  let touchX = 0;
+  let touchY = 0;
+  heroStage.addEventListener('touchstart', (e) => {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  heroStage.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const next = dx < 0 ? (activeScene + 1) % SCENES.length : (activeScene - 1 + SCENES.length) % SCENES.length;
+      switchScene(next, true);
+      startRotation();
+    }
+  }, { passive: true });
+}
 
 heroVideoToggle?.addEventListener('click', () => {
   if (!heroVideo) return;
@@ -275,52 +295,74 @@ if (strip && !reducedMotion() && 'IntersectionObserver' in window) {
   io.observe(strip);
 }
 
-// 4. Before / After Slider + Mobile Quick Buttons (Vercel WIG Tap Alternative)
+// 4. Before / After Slider + Auto-Glide Entrance + Mobile Quick Buttons
+const compareWrap = document.getElementById('compareWrap');
 const compareRange = document.getElementById('compareRange');
 const compareBefore = document.getElementById('compareBefore');
 const compareDivider = document.getElementById('compareDivider');
 const quickPills = Array.from(document.querySelectorAll('[data-compare-set]'));
+let userTouchedCompare = false;
 
 function setCompare(val) {
   const pct = Math.max(5, Math.min(95, Number(val)));
   if (compareBefore) compareBefore.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
   if (compareDivider) compareDivider.style.left = `${pct}%`;
   if (compareRange) compareRange.value = String(pct);
-  quickPills.forEach((b) => b.classList.toggle('is-active', Math.abs(Number(b.dataset.compareSet) - pct) <= 12));
+  quickPills.forEach((b) => b.classList.toggle('is-active', Math.abs(Number(b.dataset.compareSet) - pct) <= 14));
 }
-compareRange?.addEventListener('input', (e) => setCompare(e.target.value));
-quickPills.forEach((b) => b.addEventListener('click', () => setCompare(b.dataset.compareSet)));
+compareRange?.addEventListener('input', (e) => { userTouchedCompare = true; setCompare(e.target.value); });
+quickPills.forEach((b) => b.addEventListener('click', () => { userTouchedCompare = true; setCompare(b.dataset.compareSet); }));
 if (compareRange) setCompare(50);
 
-// 5. Territory Atlas (Safe DOM createElement — zero innerHTML + URL param sync)
+// Gentle one-time kinetic glide when Viviendas enters view so the transformation feels alive
+if (compareWrap && !reducedMotion() && 'IntersectionObserver' in window) {
+  let glided = false;
+  const cmpIo = new IntersectionObserver((entries) => {
+    if (glided || userTouchedCompare || !entries[0].isIntersecting) return;
+    glided = true;
+    cmpIo.disconnect();
+    const t0 = performance.now();
+    const glide = (now) => {
+      if (userTouchedCompare) return;
+      const p = Math.min(1, (now - t0) / 1600);
+      const val = 50 + Math.sin(p * Math.PI * 2) * 24 * (1 - p * 0.25);
+      setCompare(p >= 1 ? 50 : val);
+      if (p < 1) requestAnimationFrame(glide);
+    };
+    requestAnimationFrame(glide);
+  }, { threshold: 0.45 });
+  cmpIo.observe(compareWrap);
+}
+
+// 5. Territory Atlas (Visual Dispatch Card + URL param sync)
 const COMMUNITIES = {
   sierpe: {
-    title: 'La Sierpe: el primer comedor en ladrillo y cerámica',
-    desc: 'En 2016 levantamos aquí el primer comedor escolar en madera para que los niños no comieran en el suelo. En 2021 lo reconstruimos en ladrillo y cerámica.',
+    title: 'La Sierpe · Comedor en ladrillo',
+    desc: 'Primer comedor levantado en madera (2016) y reconstruido en ladrillo y cerámica (2021).',
     img: 'https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda1.jpg',
-    alt: 'Niños compartiendo alimentos en el comedor escolar de La Sierpe',
-    list: ['Comedor permanente en ladrillo y cerámica (2021)', 'Operación escolar continua de lunes a viernes', 'Escuela Dominical con refrigerio y valores']
+    alt: 'Desembarco en lancha Correo La Sierpe 2 en Bahía Málaga',
+    list: []
   },
   miramar: {
-    title: 'Miramar: desayunos abiertos a toda la bahía',
-    desc: 'El 4 de octubre de 2022 abrimos el comedor escolar de Miramar para estudiantes de las cuatro comunidades.',
+    title: 'Miramar · Desayunos en la bahía',
+    desc: 'Comedor escolar abierto el 4 de octubre de 2022 junto a madres y docentes locales.',
     img: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/banner5.webp',
     alt: 'Estudiantes en el comedor escolar de Miramar',
-    list: ['Apertura del comedor el 4 de octubre de 2022', 'Remodelación de aulas y entrega de útiles', 'Gestión articulada con madres y docentes locales']
+    list: []
   },
   plata: {
-    title: 'La Plata: salud preventiva y botiquín mensual',
-    desc: 'Acompañamos a familias con brigadas médicas presenciales, telemedicina y abastecimiento mensual de medicamentos.',
+    title: 'La Plata · Brigadas y botiquín',
+    desc: 'Jornadas médicas con la Armada Nacional, telemedicina y botiquín mensual.',
     img: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/04-1.webp',
     alt: 'Atención médica preventiva en Bahía Málaga',
-    list: ['Jornadas con Secretaría de Salud y Armada Nacional', 'Suministro mensual de medicamentos comunitarios', 'Cobertura alimentaria y educativa en el Fondo Común']
+    list: []
   },
   mangana: {
-    title: 'Mangaña: resiliencia costera y permanencia escolar',
-    desc: 'Comunidad pujante que aporta liderazgo local para sostener becas académicas, uniformes y refuerzos escolares.',
+    title: 'Mangaña · Becas y permanencia',
+    desc: 'Becas académicas, uniformes, útiles y trabajo colectivo liderado por las familias.',
     img: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/banner7.webp',
     alt: 'Familias y niños de Mangaña en jornada educativa',
-    list: ['Becas académicas, uniformes y refuerzos escolares', 'Co-construcción con mano de obra comunitaria', 'Integración plena a comedores y brigadas']
+    list: []
   }
 };
 
