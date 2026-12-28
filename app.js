@@ -150,7 +150,24 @@ heroSceneBtns.forEach((b) => b.addEventListener('click', () => {
   if (!heroPaused) setHeroAutoplay(true);
 }));
 heroPauseBtn?.addEventListener('click', () => setHeroAutoplay(heroPaused));
-if (heroPhoto) setHeroAutoplay(!reducedMotion());
+if (heroPhoto) {
+  setHeroAutoplay(!reducedMotion());
+  let touchX = 0;
+  let touchY = 0;
+  heroPhoto.addEventListener('touchstart', (e) => {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  heroPhoto.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      const next = dx < 0 ? (heroIdx + 1) % HERO_SCENES.length : (heroIdx - 1 + HERO_SCENES.length) % HERO_SCENES.length;
+      showHeroScene(next);
+      if (!heroPaused) setHeroAutoplay(true);
+    }
+  }, { passive: true });
+}
 
 // 3. Modals (Video + Clean Lightbox + Ctrl+K Search) with focus return
 const cinemaDialog = document.getElementById('cinemaDialog');
@@ -247,16 +264,16 @@ lightboxDialog?.addEventListener('close', () => {
 });
 wireBackdropClose(lightboxDialog);
 
-// Quick Search (Ctrl/Cmd + K)
+// Quick Search (Ctrl/Cmd + K) with instant zero-reload same-page navigation
 const SEARCH_INDEX = [
-  { label: 'Alimentación diaria (La Sierpe y Miramar)', group: 'Programa', href: 'index.html#programas', keywords: 'comedor comida desayuno almuerzo' },
-  { label: 'Salud y Misión Médica', group: 'Programa', href: 'index.html#programas', keywords: 'medico brigada telemedicina armada' },
-  { label: 'Educación y Escuela Dominical', group: 'Programa', href: 'index.html#programas', keywords: 'utiles becas portatiles domingo' },
+  { label: 'Alimentación diaria (La Sierpe y Miramar)', group: 'Programa', href: 'index.html#programas', program: 0, keywords: 'comedor comida desayuno almuerzo' },
+  { label: 'Salud y Misión Médica', group: 'Programa', href: 'index.html#programas', program: 1, keywords: 'medico brigada telemedicina armada' },
+  { label: 'Educación y Escuela Dominical', group: 'Programa', href: 'index.html#programas', program: 2, keywords: 'utiles becas portatiles domingo' },
   { label: 'Viviendas Dignas (8 / 75 · Vivienda #9)', group: 'Programa', href: 'index.html#viviendas', keywords: 'casa hogar ladrillo alba cecilia' },
-  { label: 'La Sierpe', group: 'Comunidad', href: 'index.html?comunidad=sierpe#territorio', keywords: 'bahia malaga comedor 2016 2021' },
-  { label: 'Miramar', group: 'Comunidad', href: 'index.html?comunidad=miramar#territorio', keywords: 'bahia malaga comedor 2022' },
-  { label: 'La Plata', group: 'Comunidad', href: 'index.html?comunidad=plata#territorio', keywords: 'bahia malaga salud botiquin' },
-  { label: 'Mangaña', group: 'Comunidad', href: 'index.html?comunidad=mangana#territorio', keywords: 'bahia malaga becas educacion' },
+  { label: 'La Sierpe', group: 'Comunidad', href: 'index.html?comunidad=sierpe#territorio', community: 'sierpe', keywords: 'bahia malaga comedor 2016 2021' },
+  { label: 'Miramar', group: 'Comunidad', href: 'index.html?comunidad=miramar#territorio', community: 'miramar', keywords: 'bahia malaga comedor 2022' },
+  { label: 'La Plata', group: 'Comunidad', href: 'index.html?comunidad=plata#territorio', community: 'plata', keywords: 'bahia malaga salud botiquin' },
+  { label: 'Mangaña', group: 'Comunidad', href: 'index.html?comunidad=mangana#territorio', community: 'mangana', keywords: 'bahia malaga becas educacion' },
   { label: 'Apadrinar Fondo Común ($ 100.000 COP)', group: 'Aporte', href: 'sumate.html?destino=fondo&monto=100000', keywords: 'donar apadrinar mensual' },
   { label: 'Aportar a la Vivienda #9', group: 'Aporte', href: 'sumate.html?destino=vivienda', keywords: 'donar casa materiales' },
   { label: 'Empresas y Certificado de Donación DIAN', group: 'RSE', href: 'sumate.html?perfil=empresa', keywords: 'art 257 renta impuestos esal' },
@@ -273,11 +290,34 @@ const searchEmpty = document.getElementById('searchEmpty');
 let lastSearchTrigger = null;
 let searchActiveIdx = 0;
 
+function navigateSearchItem(item) {
+  searchDialog?.close();
+  const targetUrl = new URL(item.href, location.href);
+  const samePage = targetUrl.pathname.replace(/\/$/, '/index.html') === location.pathname.replace(/\/$/, '/index.html');
+  if (samePage) {
+    if (typeof item.program === 'number' && programCards[item.program]) selectProgram(programCards[item.program]);
+    if (item.community && COMMUNITIES[item.community]) selectCommunity(item.community, true);
+    const id = targetUrl.hash.slice(1);
+    const el = id ? document.getElementById(id) : null;
+    if (el) {
+      el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+  }
+  location.href = item.href;
+}
+
 function renderSearchResults(query = '') {
   if (!searchResults) return;
   const q = query.trim().toLowerCase();
   const matches = q
-    ? SEARCH_INDEX.filter((item) => `${item.label} ${item.group} ${item.keywords}`.toLowerCase().includes(q))
+    ? SEARCH_INDEX
+      .filter((item) => `${item.label} ${item.group} ${item.keywords}`.toLowerCase().includes(q))
+      .sort((a, b) => {
+        const aScore = a.label.toLowerCase().startsWith(q) ? 0 : a.label.toLowerCase().includes(q) ? 1 : 2;
+        const bScore = b.label.toLowerCase().startsWith(q) ? 0 : b.label.toLowerCase().includes(q) ? 1 : 2;
+        return aScore - bScore;
+      })
     : SEARCH_INDEX.slice(0, 8);
   searchActiveIdx = 0;
   if (searchEmpty) searchEmpty.hidden = matches.length > 0;
@@ -292,10 +332,7 @@ function renderSearchResults(query = '') {
     const meta = document.createElement('span');
     meta.textContent = item.group;
     btn.append(title, meta);
-    btn.addEventListener('click', () => {
-      searchDialog?.close();
-      location.href = item.href;
-    });
+    btn.addEventListener('click', () => navigateSearchItem(item));
     li.append(btn);
     return li;
   }));
@@ -345,26 +382,29 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// 4. Count-Up Architectural Figures
+// 4. Count-Up Architectural Figures (zero-flicker above the fold; animates only when scrolled into view)
 const strip = document.getElementById('impactStrip');
 if (strip && !reducedMotion() && 'IntersectionObserver' in window) {
-  let done = false;
-  const io = new IntersectionObserver((entries) => {
-    if (done || !entries[0].isIntersecting) return;
-    done = true;
-    io.disconnect();
-    strip.querySelectorAll('.count-num').forEach((el) => {
-      const target = Number(el.dataset.target || 0);
-      const t0 = performance.now();
-      const step = (now) => {
-        const p = Math.min(1, (now - t0) / 760);
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.35 });
-  io.observe(strip);
+  const alreadyVisible = strip.getBoundingClientRect().top < window.innerHeight * 0.95;
+  if (!alreadyVisible) {
+    let done = false;
+    const io = new IntersectionObserver((entries) => {
+      if (done || !entries[0].isIntersecting) return;
+      done = true;
+      io.disconnect();
+      strip.querySelectorAll('.count-num').forEach((el) => {
+        const target = Number(el.dataset.target || 0);
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / 600);
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.35 });
+    io.observe(strip);
+  }
 }
 
 // 5. Programas 1–4 collapsible editorial index
@@ -512,12 +552,40 @@ function selectFundItem(idx) {
 donutSegs.forEach((seg) => {
   const idx = Number(seg.dataset.fund);
   seg.addEventListener('click', () => selectFundItem(idx));
+  seg.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      selectFundItem(idx);
+    }
+  });
 });
 fundRows.forEach((row) => {
   const idx = Number(row.dataset.fund);
   row.querySelector('.fund-row__btn')?.addEventListener('click', () => selectFundItem(idx));
 });
 document.getElementById('printReportBtn')?.addEventListener('click', () => window.print());
+
+// Live scroll-spy for sticky horizontal anchor nav (transparencia.html)
+const anchorLinks = Array.from(document.querySelectorAll('.anchor-nav a[href^="#"]'));
+if (anchorLinks.length && 'IntersectionObserver' in window) {
+  const linkBySection = new Map(anchorLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      anchorLinks.forEach((a) => { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+      const active = linkBySection.get(entry.target.id);
+      if (active) {
+        active.classList.add('is-active');
+        active.setAttribute('aria-current', 'location');
+        active.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      }
+    });
+  }, { rootMargin: '-18% 0px -65% 0px', threshold: 0 });
+  linkBySection.forEach((_, id) => {
+    const sec = document.getElementById(id);
+    if (sec) spy.observe(sec);
+  });
+}
 
 // 9. Participation Hub (sumate.html) — 2-Step Guided Flow
 function openHubTab(id, syncUrl = true) {

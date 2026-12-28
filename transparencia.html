@@ -12,6 +12,11 @@
     content="Gestión 100 % voluntaria, Fondo Común interactivo, principios innegociables, carta de los 18 años, alianzas nombradas, Certificado DIAN Art. 257 E.T. y Política de Datos (Ley 1581)."
   >
   <link rel="canonical" href="https://fporunasonrisa.org/transparencia">
+  <meta property="og:title" content="Transparencia y gobernanza · Fundación Por Una Sonrisa">
+  <meta property="og:description" content="Gestión 100 % voluntaria, Fondo Común interactivo, principios innegociables, alianzas y Certificado DIAN Art. 257 E.T.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fporunasonrisa.org/transparencia">
+  <meta property="og:locale" content="es_CO">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +24,8 @@
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css?v=20261233">
-  <link rel="stylesheet" href="editorial.css?v=20261233">
+  <link rel="stylesheet" href="styles.css?v=20261234">
+  <link rel="stylesheet" href="editorial.css?v=20261234">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -115,6 +120,11 @@
   </header>
 
   <main id="contenido-principal">
+    <div class="container print-masthead">
+      <strong translate="no">Fundación Por Una Sonrisa · Resumen Institucional</strong>
+      <span>ESAL · RTE DIAN · Bahía Málaga, Buenaventura · fporunasonrisa.org</span>
+    </div>
+
     <!-- 1. CABECERA -->
     <section class="page-hero" aria-labelledby="transp-h1">
       <div class="container">
@@ -124,17 +134,22 @@
           <p class="lead">
             Gestión 100&nbsp;% voluntaria sin nómina administrativa desde 2008. Cada aporte acreditado sostiene directamente los cinco frentes de los 141 niños de Bahía Málaga.
           </p>
-          <nav class="anchor-nav" aria-label="Secciones de transparencia">
-            <a href="#fondo-comun" class="is-active">Fondo Común</a>
-            <a href="#principios">Qué sí y qué no</a>
-            <a href="#carta">Carta de los 18 años</a>
-            <a href="#gobierno">Alianzas</a>
-            <a href="#documentos">Documentos</a>
-            <a href="#politica-datos">Datos y cancelación</a>
-          </nav>
         </div>
       </div>
     </section>
+
+    <div class="anchor-nav-bar">
+      <div class="container">
+        <nav class="anchor-nav" aria-label="Secciones de transparencia">
+          <a href="#fondo-comun" class="is-active">Fondo Común</a>
+          <a href="#principios">Qué sí y qué no</a>
+          <a href="#carta">Carta de los 18 años</a>
+          <a href="#gobierno">Alianzas</a>
+          <a href="#documentos">Documentos</a>
+          <a href="#politica-datos">Datos y cancelación</a>
+        </nav>
+      </div>
+    </div>
 
     <!-- 2. DONA SVG INTERACTIVA EQUITATIVA (PAPEL PURO) -->
     <section class="section section--paper scroll-reveal" id="fondo-comun" aria-labelledby="fondo-heading">
@@ -150,11 +165,11 @@
           <div>
             <div class="donut-wrap">
               <svg viewBox="0 0 260 260" class="donut-svg" id="fundDonut" role="img" aria-label="Estructura del Fondo Común en cinco frentes operativos iguales">
-                <circle class="donut-seg is-active" data-fund="0" cx="130" cy="130" r="95" stroke="#1E242B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="0"></circle>
-                <circle class="donut-seg" data-fund="1" cx="130" cy="130" r="95" stroke="#4A5563" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-119.4"></circle>
-                <circle class="donut-seg" data-fund="2" cx="130" cy="130" r="95" stroke="#C43E2B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-238.8"></circle>
-                <circle class="donut-seg" data-fund="3" cx="130" cy="130" r="95" stroke="#8A5A44" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-358.2"></circle>
-                <circle class="donut-seg" data-fund="4" cx="130" cy="130" r="95" stroke="#6C757D" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-477.6"></circle>
+                <circle class="donut-seg is-active" data-fund="0" role="button" tabindex="0" aria-label="Frente A: Alimentación escolar diaria" cx="130" cy="130" r="95" stroke="#1E242B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="0"></circle>
+                <circle class="donut-seg" data-fund="1" role="button" tabindex="0" aria-label="Frente B: Educación, útiles y becas" cx="130" cy="130" r="95" stroke="#4A5563" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-119.4"></circle>
+                <circle class="donut-seg" data-fund="2" role="button" tabindex="0" aria-label="Frente C: Brigadas médicas y telemedicina" cx="130" cy="130" r="95" stroke="#C43E2B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-238.8"></circle>
+                <circle class="donut-seg" data-fund="3" role="button" tabindex="0" aria-label="Frente D: Aulas, comedores y Viviendas Dignas" cx="130" cy="130" r="95" stroke="#8A5A44" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-358.2"></circle>
+                <circle class="donut-seg" data-fund="4" role="button" tabindex="0" aria-label="Frente E: Escuela Dominical y valores" cx="130" cy="130" r="95" stroke="#6C757D" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-477.6"></circle>
               </svg>
               <div class="donut-center">
                 <strong id="donutCenterValue">100&nbsp;%</strong>
@@ -456,6 +471,6 @@
   </dialog>
 
   <div id="a11yAnnouncer" class="visually-hidden" aria-live="polite"></div>
-  <script type="module" src="app.js?v=20261233"></script>
+  <script type="module" src="app.js?v=20261234"></script>
 </body>
 </html>
