@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F4F4F2">
   <!-- Remove noindex before production deploy on fporunasonrisa.org -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Transparencia y 18 años de historia · Fundación Por Una Sonrisa</title>
+  <title>Transparencia y gobernanza · Fundación Por Una Sonrisa</title>
   <meta
     name="description"
-    content="Gestión 100 % voluntaria, destino de recursos, trayectoria 2008–2026, documentación ESAL Régimen Tributario Especial DIAN, cancelación y Política de Datos (Ley 1581) de Fundación Por Una Sonrisa."
+    content="Gestión 100 % voluntaria, Fondo Común interactivo, principios innegociables, carta de los 18 años, alianzas nombradas, Certificado DIAN Art. 257 E.T. y Política de Datos (Ley 1581)."
   >
   <link rel="canonical" href="https://fporunasonrisa.org/transparencia">
-  <link rel="icon" type="image/png" href="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css?v=202605">
+  <link rel="stylesheet" href="styles.css?v=20261233">
+  <link rel="stylesheet" href="editorial.css?v=20261233">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -28,7 +29,7 @@
     <div class="container header__inner">
       <a href="index.html" class="brand" aria-label="Fundación Por Una Sonrisa, volver al inicio">
         <img
-          src="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png"
+          src="assets/images/logo.png"
           alt="Fundación Por Una Sonrisa"
           width="512"
           height="236"
@@ -38,27 +39,48 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <ul class="main-nav__list">
-          <li><a href="index.html#mision">Nuestra labor</a></li>
-          <li><a href="index.html#viviendas">Viviendas Dignas</a></li>
+          <li><a href="index.html#programas">Programas</a></li>
+          <li><a href="index.html#viviendas">Viviendas</a></li>
           <li><a href="index.html#territorio">Bahía Málaga</a></li>
-          <li><a href="index.html#historias">Historias</a></li>
+          <li><a href="index.html#historias">En terreno</a></li>
           <li><a href="transparencia.html" aria-current="page">Transparencia</a></li>
         </ul>
       </nav>
 
       <div class="header__actions">
-        <button type="button" class="icon-util-btn desktop-only" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="Opciones de lectura y accesibilidad" title="Accesibilidad">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="5" r="2"></circle>
-            <path d="M5 9h14M12 9v11M9 20l3-6 3 6"></path>
+        <button type="button" class="header-util-btn" id="openSearchBtn" aria-label="Buscar en el sitio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
           </svg>
+          <span>Buscar</span>
+          <kbd>Ctrl K</kbd>
         </button>
-        <a href="sumate.html" class="nav-cta">Súmate</a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación">
+        <button
+          type="button"
+          class="header-util-btn"
+          id="a11yToggle"
+          aria-expanded="false"
+          aria-controls="a11yPanel"
+          aria-label="Opciones de lectura y accesibilidad"
+        >
+          <span>Accesibilidad</span>
+        </button>
+        <a href="sumate.html" class="btn btn--primary btn--sm nav-cta">Apadrinar</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Abrir menú de navegación"
+        >
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
+
+    <div class="read-progress" aria-hidden="true"></div>
 
     <div class="a11y-drawer" id="a11yPanel" hidden>
       <div class="container a11y-drawer__inner">
@@ -74,16 +96,18 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil" hidden>
       <div class="container mobile-nav__inner">
         <a href="index.html">Inicio</a>
-        <a href="index.html#viviendas">Viviendas Dignas</a>
+        <a href="index.html#programas">Programas</a>
+        <a href="index.html#viviendas">Viviendas</a>
         <a href="index.html#territorio">Bahía Málaga</a>
+        <a href="index.html#historias">En terreno</a>
         <a href="transparencia.html" aria-current="page">Transparencia</a>
-        <a href="sumate.html">Súmate</a>
+        <button type="button" class="mobile-search-btn" data-open-search>Buscar en el sitio</button>
         <div class="mobile-a11y">
           <span>Lectura accesible</span>
           <div class="mobile-a11y__btns">
-            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="large-text" aria-pressed="false">Texto grande</button>
-            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="high-contrast" aria-pressed="false">Alto contraste</button>
-            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="reduce-motion" aria-pressed="false">Pausar movimiento</button>
+            <button type="button" class="a11y-chip" data-a11y-toggle="large-text" aria-pressed="false">Texto grande</button>
+            <button type="button" class="a11y-chip" data-a11y-toggle="high-contrast" aria-pressed="false">Alto contraste</button>
+            <button type="button" class="a11y-chip" data-a11y-toggle="reduce-motion" aria-pressed="false">Pausar movimiento</button>
           </div>
         </div>
       </div>
@@ -91,175 +115,347 @@
   </header>
 
   <main id="contenido-principal">
-    <section class="page-intro" aria-labelledby="transp-h1">
+    <!-- 1. CABECERA -->
+    <section class="page-hero" aria-labelledby="transp-h1">
       <div class="container">
-        <div class="page-intro__inner">
-          <p class="feature-band__kicker">Gobernanza ESAL</p>
-          <h1 id="transp-h1" class="page-intro__title">Cuentas claras y 18&nbsp;años de constancia en el Pacífico.</h1>
-          <p class="page-intro__lead">
-            Nuestro equipo directivo y operativo trabaja de forma 100&nbsp;% voluntaria, sin nómina administrativa: el total acreditado en la cuenta de la Fundación se destina a los programas de los 141&nbsp;niños de Bahía Málaga.
+        <div class="page-hero__inner">
+          <h1 id="transp-h1">Transparencia y rendición de cuentas.</h1>
+          <hr class="accent-rule" aria-hidden="true">
+          <p class="lead">
+            Gestión 100&nbsp;% voluntaria sin nómina administrativa desde 2008. Cada aporte acreditado sostiene directamente los cinco frentes de los 141 niños de Bahía Málaga.
           </p>
+          <nav class="anchor-nav" aria-label="Secciones de transparencia">
+            <a href="#fondo-comun" class="is-active">Fondo Común</a>
+            <a href="#principios">Qué sí y qué no</a>
+            <a href="#carta">Carta de los 18 años</a>
+            <a href="#gobierno">Alianzas</a>
+            <a href="#documentos">Documentos</a>
+            <a href="#politica-datos">Datos y cancelación</a>
+          </nav>
         </div>
       </div>
     </section>
 
-    <section class="section section--sand" aria-labelledby="inversion-heading">
-      <div class="container report-grid reveal-entry">
-        <div>
-          <p class="feature-band__kicker">Destino de los aportes</p>
-          <h2 id="inversion-heading" class="editorial-h2">Así priorizamos el Fondo Común</h2>
-          <p class="prose">
-            Al estar calificados en el Régimen Tributario Especial (RTE) de la DIAN, los aportes realizados por medios bancarizados o electrónicos otorgan a declarantes de renta en Colombia <strong>Certificado de Donación</strong> para descuento del 25&nbsp;% en el impuesto de renta (Art.&nbsp;257&nbsp;E.T., sujeto a vigencia RTE). En pagos digitales, la pasarela descuenta únicamente su comisión bancaria estándar.
-          </p>
-
-          <p class="ledger-caption">Distribución orientativa por línea (actualizar con cierre contable anual certificado):</p>
-          <div class="ledger-list">
-            <div class="ledger-row">
-              <div class="ledger-row__head"><span>Alimentación escolar diaria (L–V todo el año)</span><strong>45&nbsp;%</strong></div>
-              <div class="ledger-track"><span class="bar-navy"></span></div>
-            </div>
-            <div class="ledger-row">
-              <div class="ledger-row__head"><span>Educación, becas, uniformes, útiles y portátiles</span><strong>20&nbsp;%</strong></div>
-              <div class="ledger-track"><span class="bar-green"></span></div>
-            </div>
-            <div class="ledger-row">
-              <div class="ledger-row__head"><span>Brigadas médicas, botiquines y atención virtual</span><strong>15&nbsp;%</strong></div>
-              <div class="ledger-track"><span class="bar-gold"></span></div>
-            </div>
-            <div class="ledger-row">
-              <div class="ledger-row__head"><span>Viviendas Dignas y remodelación de aulas</span><strong>12&nbsp;%</strong></div>
-              <div class="ledger-track"><span class="bar-red"></span></div>
-            </div>
-            <div class="ledger-row">
-              <div class="ledger-row__head"><span>Escuela Dominical, deporte y cultura</span><strong>8&nbsp;%</strong></div>
-              <div class="ledger-track"><span class="bar-slate"></span></div>
-            </div>
-          </div>
-
-          <div class="allies-strip">
-            <h3>Aliados en territorio</h3>
-            <p>Armada Nacional de Colombia · Secretaría de Salud de Buenaventura · Especialistas voluntarios de clínicas de Cali y Bogotá · Familias y liderazgos de Bahía Málaga.</p>
-          </div>
-        </div>
-
-        <aside class="timeline-editorial" id="historia" aria-label="Historia desde 2008">
-          <h3>Nuestra trayectoria (2008–2026)</h3>
-          <ol class="timeline">
-            <li><time datetime="2008">2008</time><div><strong>Creación de <span translate="no">Fundación Por Una Sonrisa</span></strong><p>Un equipo voluntario decide servir y multiplicar las buenas acciones en el Pacífico.</p></div></li>
-            <li><time datetime="2016">2016</time><div><strong>Primer comedor escolar en madera</strong><p>Construido en La Sierpe para dignificar la alimentación diaria.</p></div></li>
-            <li><time datetime="2021">2021</time><div><strong>Comedor permanente en ladrillo y cerámica</strong><p>Renovación en La Sierpe e impulso del programa Viviendas Dignas.</p></div></li>
-            <li><time datetime="2022">2022</time><div><strong>Apertura del comedor de Miramar</strong><p>Desde el 4 de octubre ampliamos desayunos a las cuatro comunidades de la bahía.</p></div></li>
-            <li><time datetime="2026">2026</time><div><strong>18&nbsp;años de labor continua</strong><p>141&nbsp;niños atendidos, 5&nbsp;jornadas médicas y 8&nbsp;de 75&nbsp;viviendas construidas.</p></div></li>
-          </ol>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section--light" id="equipo" aria-labelledby="equipo-heading">
-      <div class="container reveal-entry">
-        <header class="editorial-header">
-          <h2 id="equipo-heading" class="editorial-h2">Más de 12&nbsp;voluntarios sin nómina administrativa</h2>
-          <p class="editorial-intro">
-            Cada frente es sostenido por profesionales voluntarios que articulan recursos, logística fluvial y alianzas de manera continua desde 2008.
+    <!-- 2. DONA SVG INTERACTIVA EQUITATIVA (PAPEL PURO) -->
+    <section class="section section--paper scroll-reveal" id="fondo-comun" aria-labelledby="fondo-heading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="fondo-heading" class="display display--sm">Un Fondo Común para cinco frentes.</h2>
+          <p class="lead">
+            Selecciona cualquier arco del gráfico o una fila del listado para conocer qué sostiene cada frente. El anillo muestra cinco partes iguales como estructura operativa (sin porcentajes financieros sin auditar).
           </p>
         </header>
-        <div class="team-grid">
-          <article class="team-role">
-            <h3>Coordinación en Bahía Málaga</h3>
-            <p>Acompañamiento directo a familias, compra de mercados y logística en lancha desde Buenaventura.</p>
-          </article>
-          <article class="team-role">
-            <h3>Comedores y permanencia escolar</h3>
-            <p>Operación diaria en La Sierpe y Miramar, becas académicas, uniformes, útiles y portátiles.</p>
-          </article>
-          <article class="team-role">
-            <h3>Misión Médica y telemedicina</h3>
-            <p>Articulación con la Armada Nacional, Secretaría de Salud y especialistas voluntarios de Cali y Bogotá.</p>
-          </article>
-          <article class="team-role">
-            <h3>Contabilidad y certificados DIAN</h3>
-            <p>Control bancarizado de ingresos, informes de gestión y emisión de Certificados de Donación.</p>
-          </article>
-        </div>
 
-        <div class="cert-steps">
-          <h3>Cómo llega tu Certificado de Donación en 3&nbsp;pasos</h3>
-          <ol class="cert-steps__grid">
-            <li><strong>1. Aporte bancarizado</strong><p>Realizas tu donación por Wompi (PSE, Nequi, Daviplata o tarjeta) o transferencia bancaria.</p></li>
-            <li><strong>2. Validación tributaria</strong><p>Verificamos el ingreso efectivo en cuenta y tus datos de Cédula o NIT.</p></li>
-            <li><strong>3. Certificado firmado</strong><p>Emitimos el documento firmado por representante legal y contador/revisor fiscal (Art.&nbsp;257&nbsp;E.T.).</p></li>
-          </ol>
+        <div class="donut-layout">
+          <div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 260 260" class="donut-svg" id="fundDonut" role="img" aria-label="Estructura del Fondo Común en cinco frentes operativos iguales">
+                <circle class="donut-seg is-active" data-fund="0" cx="130" cy="130" r="95" stroke="#1E242B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="0"></circle>
+                <circle class="donut-seg" data-fund="1" cx="130" cy="130" r="95" stroke="#4A5563" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-119.4"></circle>
+                <circle class="donut-seg" data-fund="2" cx="130" cy="130" r="95" stroke="#C43E2B" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-238.8"></circle>
+                <circle class="donut-seg" data-fund="3" cx="130" cy="130" r="95" stroke="#8A5A44" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-358.2"></circle>
+                <circle class="donut-seg" data-fund="4" cx="130" cy="130" r="95" stroke="#6C757D" transform="rotate(-90 130 130)" stroke-dasharray="116.4 480.5" stroke-dashoffset="-477.6"></circle>
+              </svg>
+              <div class="donut-center">
+                <strong id="donutCenterValue">100&nbsp;%</strong>
+                <span id="donutCenterLabel">Fondo Común</span>
+              </div>
+            </div>
+            <p class="donut-note" id="donutNote">División visual equitativa entre los 5 frentes operativos activos. Los porcentajes exactos se entregan con el cierre contable certificado.</p>
+          </div>
+
+          <div class="fund-accordion" id="fundAccordion">
+            <div class="fund-row is-active" data-fund="0">
+              <button type="button" class="fund-row__btn" aria-expanded="true" aria-controls="fund-panel-0">
+                <span class="fund-row__key fund-row__key--a" aria-hidden="true">A</span>
+                <span class="fund-row__title">Alimentación escolar diaria</span>
+                <span class="fund-row__sign" aria-hidden="true">−</span>
+              </button>
+              <div class="fund-row__panel" id="fund-panel-0">
+                <div class="fund-row__inner">
+                  <p>Desayuno y almuerzo de lunes a viernes durante todo el año en La Sierpe y Miramar, incluyendo vacaciones y paros escolares.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fund-row" data-fund="1">
+              <button type="button" class="fund-row__btn" aria-expanded="false" aria-controls="fund-panel-1">
+                <span class="fund-row__key fund-row__key--b" aria-hidden="true">B</span>
+                <span class="fund-row__title">Educación, útiles y becas</span>
+                <span class="fund-row__sign" aria-hidden="true">+</span>
+              </button>
+              <div class="fund-row__panel" id="fund-panel-1">
+                <div class="fund-row__inner">
+                  <p>Uniformes, kits escolares, becas académicas y dotación de portátiles para fortalecer la permanencia escolar en las cuatro comunidades.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fund-row" data-fund="2">
+              <button type="button" class="fund-row__btn" aria-expanded="false" aria-controls="fund-panel-2">
+                <span class="fund-row__key fund-row__key--c" aria-hidden="true">C</span>
+                <span class="fund-row__title">Brigadas médicas y telemedicina</span>
+                <span class="fund-row__sign" aria-hidden="true">+</span>
+              </button>
+              <div class="fund-row__panel" id="fund-panel-2">
+                <div class="fund-row__inner">
+                  <p>Cinco jornadas de Misión Médica en lancha junto a la Armada Nacional y la Secretaría de Salud, botiquines mensuales y consultas virtuales.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fund-row" data-fund="3">
+              <button type="button" class="fund-row__btn" aria-expanded="false" aria-controls="fund-panel-3">
+                <span class="fund-row__key fund-row__key--d" aria-hidden="true">D</span>
+                <span class="fund-row__title">Aulas, comedores y Viviendas Dignas</span>
+                <span class="fund-row__sign" aria-hidden="true">+</span>
+              </button>
+              <div class="fund-row__panel" id="fund-panel-3">
+                <div class="fund-row__inner">
+                  <p>Adecuación de infraestructura escolar y ejecución del Plan 75 hogares en Bahía Málaga, con 8 viviendas entregadas y la Vivienda #9 como meta activa.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fund-row" data-fund="4">
+              <button type="button" class="fund-row__btn" aria-expanded="false" aria-controls="fund-panel-4">
+                <span class="fund-row__key fund-row__key--e" aria-hidden="true">E</span>
+                <span class="fund-row__title">Escuela Dominical y valores</span>
+                <span class="fund-row__sign" aria-hidden="true">+</span>
+              </button>
+              <div class="fund-row__panel" id="fund-panel-4">
+                <div class="fund-row__inner">
+                  <p>Encuentros semanales de lectura, deporte y formación en valores acompañados por docentes voluntarios y líderes comunitarios.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--sand" id="politica-datos" aria-labelledby="legal-heading">
-      <div class="container legal-grid reveal-entry">
-        <div>
-          <p class="feature-band__kicker">Cumplimiento ESAL, Habeas Data y cancelación</p>
-          <h2 id="legal-heading" class="editorial-h2">Política de datos y condiciones de aporte</h2>
-          <p class="prose">
-            Conforme a la <strong>Ley&nbsp;1581 de 2012</strong> y el Decreto&nbsp;1377 de 2013, los datos recopilados en los formularios de apadrinamiento, voluntariado y alianzas se usan únicamente para gestionar tu vínculo con la Fundación, emitir certificados tributarios y compartir reportes de impacto. Puedes solicitar consulta, actualización o supresión en cualquier momento por nuestros canales oficiales.
+    <!-- 3. PRINCIPIOS INNEGOCIABLES: QUÉ SÍ Y QUÉ NO HACEMOS (ARENA) -->
+    <section class="section section--sand scroll-reveal" id="principios" aria-labelledby="principles-heading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="principles-heading" class="display display--sm">Principios innegociables.</h2>
+          <p class="lead">Reglas claras sobre cómo operamos y qué límites nunca cruzamos.</p>
+        </header>
+
+        <div class="principles-grid">
+          <div class="principle-col">
+            <h3>Qué sí hacemos</h3>
+            <ul class="principle-list">
+              <li><strong>Gestión 100&nbsp;% voluntaria:</strong> el equipo directivo y operativo dona su tiempo sin nómina administrativa.</li>
+              <li><strong>Fondo Común equitativo:</strong> los 141 niños acceden al mismo cuidado integral en las cuatro comunidades.</li>
+              <li><strong>Obra junto a las familias:</strong> las comunidades participan en la operación de comedores y construcción de viviendas.</li>
+              <li><strong>Certificado de Donación DIAN:</strong> expedimos soporte tributario (Art.&nbsp;257&nbsp;E.T.) para aportes bancarizados.</li>
+            </ul>
+          </div>
+          <div class="principle-col">
+            <h3>Qué no hacemos</h3>
+            <ul class="principle-list">
+              <li><strong>No pagamos nómina directiva</strong> con los aportes destinados a los niños.</li>
+              <li><strong>No condicionamos la atención</strong> a afiliaciones políticas ni a requisitos ajenos a las familias.</li>
+              <li><strong>No excluimos a ningún niño del comedor</strong> si un padrino pausa o cancela su aporte mensual.</li>
+              <li><strong>No recibimos donaciones por canales no verificables</strong> ni publicamos cifras sin respaldo contable.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CARTA DE LOS 18 AÑOS + CERTIFICADO DIAN (PAPEL PURO) -->
+    <section class="section section--paper scroll-reveal" id="carta" aria-labelledby="carta-heading">
+      <div class="container">
+        <div class="letter-block">
+          <h2 id="carta-heading" class="display display--sm">Carta desde Bahía Málaga: dieciocho años.</h2>
+          <p>
+            En 2008 empezamos llevando lo esencial en lancha desde Buenaventura. Con el paso del tiempo comprendimos que la ayuda esporádica alivia un día, pero la constancia transforma la infancia entera.
           </p>
-          <p class="prose legal-note">
-            <strong>Cancelación de apadrinamiento mensual:</strong> No existe cláusula de permanencia. Puedes pausar o cancelar tu aporte recurrente escribiendo a nuestros canales oficiales al menos 3&nbsp;días hábiles antes del siguiente cobro. Si ocurre un débito duplicado por error técnico, gestionamos la reversión con el banco o la pasarela tras verificar el comprobante.
+          <p>
+            Hoy, después de reconstruir en ladrillo el comedor de La Sierpe, abrir Miramar, completar cinco jornadas de Misión Médica y entregar ocho viviendas dignas, seguimos trabajando sin nómina administrativa para sostener cada semana la mesa de 141 niños y avanzar hacia la Vivienda #9 de 75.
+          </p>
+          <p>
+            Gracias a quienes nos permiten sostener este compromiso en el tiempo con transparencia y cercanía.
           </p>
         </div>
-        <aside class="doc-card doc-card--white" aria-labelledby="doc-esal-heading">
-          <h3 id="doc-esal-heading">Documentación ESAL para donantes y aliados</h3>
-          <ul class="doc-library">
-            <li><div><strong>Certificado de Existencia y Representación Legal</strong><span>Cámara de Comercio vigente</span></div><em>Vigente</em></li>
-            <li><div><strong>RUT actualizado — Régimen Tributario Especial</strong><span>DIAN, Casilla 53 (Código 04)</span></div><em>Vigente</em></li>
-            <li><div><strong>Estados Financieros e Informe de Gestión</strong><span>Cierre anual certificado</span></div><em>Bajo solicitud</em></li>
-            <li><div><strong>Certificación bancaria y NIT institucional</strong><span>Para transferencias y alianzas</span></div><em>Bajo solicitud</em></li>
-          </ul>
-          <a href="sumate.html" class="btn btn--primary">Ir a Súmate y donaciones</a>
-        </aside>
+
+        <ol class="cert-steps__grid" id="certificado-dian">
+          <li class="cert-step">
+            <span class="cert-step__num">1</span>
+            <strong>Aporte bancarizado</strong>
+            <p>Realizas tu donación por transferencia a la cuenta oficial o medio electrónico habilitado.</p>
+          </li>
+          <li class="cert-step">
+            <span class="cert-step__num">2</span>
+            <strong>Validación tributaria</strong>
+            <p>Confirmamos el ingreso efectivo en cuenta y tus datos de cédula o NIT en Colombia.</p>
+          </li>
+          <li class="cert-step">
+            <span class="cert-step__num">3</span>
+            <strong>Certificado firmado</strong>
+            <p>Emitimos el certificado firmado por representante legal y contador/revisor fiscal (Art.&nbsp;257&nbsp;E.T., sujeto a vigencia RTE y tope legal).</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. ALIANZAS Y GOBERNANZA (ARENA) -->
+    <section class="section section--sand scroll-reveal" id="gobierno" aria-labelledby="gobierno-heading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="gobierno-heading" class="display display--sm">Alianzas y gobernanza voluntaria.</h2>
+        </header>
+
+        <div class="module-grid">
+          <div>
+            <h3 class="module-subtitle">Aliados en territorio</h3>
+            <ul class="allies-list">
+              <li><strong>Armada Nacional de Colombia</strong><span>Transporte, logística fluvial y acompañamiento a las jornadas médicas.</span></li>
+              <li><strong>Secretaría de Salud de Buenaventura</strong><span>Articulación institucional para brigadas y prevención comunitaria.</span></li>
+              <li><strong>Especialistas voluntarios</strong><span>Profesionales de clínicas de Cali y Bogotá en atención presencial y telemedicina.</span></li>
+              <li><strong>Familias y liderazgos de Bahía Málaga</strong><span>Organización comunitaria, obra colectiva y cuidado diario de los comedores.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="module-subtitle">Estructura operativa voluntaria</h3>
+            <ul class="team-roles">
+              <li><strong>Coordinación en Bahía Málaga</strong><p>Acompañamiento a familias, compras y logística en lancha desde Buenaventura.</p></li>
+              <li><strong>Comedores y permanencia escolar</strong><p>Operación en La Sierpe y Miramar, becas, uniformes, útiles y portátiles.</p></li>
+              <li><strong>Misión Médica y telemedicina</strong><p>Articulación con la Armada Nacional, Secretaría de Salud y especialistas.</p></li>
+              <li><strong>Contabilidad y certificados DIAN</strong><p>Control bancarizado de ingresos, informes y emisión de certificados.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOCUMENTACIÓN Y DOSSIER IMPRIMIBLE (PAPEL PURO) -->
+    <section class="section section--paper scroll-reveal" id="documentos" aria-labelledby="docs-heading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="docs-heading" class="display display--sm">Documentación institucional y datos.</h2>
+          <p class="lead">
+            Entregamos copias verificadas para junta directiva, auditoría o declaración de renta por nuestro canal institucional oficial.
+          </p>
+        </header>
+
+        <ul class="doc-status-list">
+          <li>
+            <div class="doc-status-list__name">
+              <strong>NIT institucional y certificación bancaria</strong>
+              <span>Para transferencias oficiales, auditoría y vinculación de aliados corporativos</span>
+            </div>
+            <span class="doc-status-text">Disponible bajo solicitud oficial</span>
+          </li>
+          <li>
+            <div class="doc-status-list__name">
+              <strong>Certificado de Existencia y Representación Legal</strong>
+              <span>Cámara de Comercio · Entidad Sin Ánimo de Lucro (ESAL)</span>
+            </div>
+            <span class="doc-status-text">Disponible bajo solicitud oficial</span>
+          </li>
+          <li>
+            <div class="doc-status-list__name">
+              <strong>RUT actualizado — Régimen Tributario Especial</strong>
+              <span>DIAN · Casilla 53 (Código 04)</span>
+            </div>
+            <span class="doc-status-text">Disponible bajo solicitud oficial</span>
+          </li>
+          <li>
+            <div class="doc-status-list__name">
+              <strong>Estados financieros e informe anual de gestión</strong>
+              <span>Cierre contable certificado de la operación anual</span>
+            </div>
+            <span class="doc-status-text">Disponible bajo solicitud oficial</span>
+          </li>
+          <li>
+            <div class="doc-status-list__name">
+              <strong>Política de Tratamiento de Datos</strong>
+              <span>Ley&nbsp;1581 de 2012 y Decreto&nbsp;1377 de 2013</span>
+            </div>
+            <a class="doc-status-link" href="#politica-datos">Leer abajo</a>
+          </li>
+        </ul>
+
+        <div class="module-actions">
+          <button type="button" class="btn btn--primary" id="printReportBtn">Imprimir o guardar resumen en PDF</button>
+          <a class="btn btn--outline" href="https://wa.link/sz1nx1" target="_blank" rel="noopener noreferrer">Solicitar soportes por WhatsApp oficial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HABEAS DATA Y CANCELACIÓN (PIEDRA CLARA) -->
+    <section class="section section--stone scroll-reveal" id="politica-datos" aria-labelledby="legal-heading">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="legal-heading" class="display display--sm">Política de datos y condiciones.</h2>
+        </header>
+
+        <div class="module-grid">
+          <div>
+            <p class="prose">
+              Conforme a la <strong>Ley&nbsp;1581 de 2012</strong> y el Decreto&nbsp;1377 de 2013, los datos recopilados en los formularios de apadrinamiento, voluntariado y alianzas se usan únicamente para gestionar tu vínculo con la Fundación, emitir certificados tributarios y compartir reportes de impacto. Puedes solicitar consulta, actualización o supresión en cualquier momento por nuestros canales oficiales.
+            </p>
+            <p class="prose">
+              <strong>Cancelación de apadrinamiento mensual:</strong> No existe cláusula de permanencia. Puedes pausar o cancelar tu aporte recurrente escribiendo a nuestros canales oficiales al menos 3 días hábiles antes del siguiente cobro. Si ocurre un débito duplicado por error técnico, gestionamos la reversión tras verificar el comprobante.
+            </p>
+          </div>
+
+          <aside class="legal-summary" aria-label="Resumen de condiciones">
+            <dl>
+              <div><dt>Marco legal</dt><dd>Ley&nbsp;1581 de 2012 y Decreto&nbsp;1377 de 2013.</dd></div>
+              <div><dt>Uso de datos</dt><dd>Gestión del vínculo, certificados tributarios y reportes de impacto.</dd></div>
+              <div><dt>Cancelación</dt><dd>Sin permanencia. Aviso de 3 días hábiles antes del siguiente cobro.</dd></div>
+              <div><dt>Respaldo ESAL</dt><dd>Régimen Tributario Especial DIAN · gestión 100&nbsp;% voluntaria.</dd></div>
+            </dl>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer__grid">
-      <div>
-        <img src="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png" alt="Fundación Por Una Sonrisa" width="512" height="236" loading="lazy" class="footer__logo">
-        <p class="footer__desc"><span translate="no">Fundación Por Una Sonrisa</span> · Por un mejor Pacífico colombiano. Presencia continua desde 2008 en Bahía Málaga, Buenaventura.</p>
-        <p class="footer__esal">ESAL en Régimen Tributario Especial DIAN · Buenaventura, Valle del Cauca</p>
-      </div>
-      <div class="footer__columns">
+    <div class="container">
+      <div class="footer__top">
         <div>
-          <h3 class="footer__title">Explorar</h3>
-          <ul class="footer__links">
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="index.html#viviendas">Viviendas Dignas</a></li>
-            <li><a href="index.html#territorio">Bahía Málaga</a></li>
-            <li><a href="index.html#historias">Historias en terreno</a></li>
-          </ul>
+          <p class="footer__sig" translate="no">Fundación Por Una Sonrisa</p>
+          <p class="footer__desc">18 años acompañando a 141 niños de Bahía Málaga, Buenaventura, con gestión 100&nbsp;% voluntaria.</p>
         </div>
-        <div>
-          <h3 class="footer__title">Gobernanza</h3>
-          <ul class="footer__links">
-            <li><a href="transparencia.html">Cuentas e historia</a></li>
-            <li><a href="transparencia.html#politica-datos">Datos y cancelación</a></li>
-            <li><a href="sumate.html#preguntas">Certificado DIAN</a></li>
-          </ul>
-        </div>
-      </div>
-      <div>
-        <h3 class="footer__title">Contacto</h3>
-        <ul class="footer__links">
-          <li><a href="sumate.html">Apadrinar o sumarme</a></li>
-          <li><a href="https://wa.link/n3vdrg" target="_blank" rel="noopener noreferrer">WhatsApp Apadrinamiento</a></li>
-          <li><a href="https://wa.link/sz1nx1" target="_blank" rel="noopener noreferrer">WhatsApp Institucional</a></li>
+        <ul class="footer__links-row">
+          <li><a href="index.html#programas">Programas</a></li>
+          <li><a href="index.html#viviendas">Viviendas</a></li>
+          <li><a href="index.html#territorio">Bahía Málaga</a></li>
+          <li><a href="transparencia.html">Transparencia</a></li>
+          <li><a href="sumate.html">Apadrinar</a></li>
+          <li><a href="https://wa.link/n3vdrg" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
         </ul>
       </div>
-    </div>
-    <div class="container footer__bottom">
-      <p>© 2026 <span translate="no">Fundación Por Una Sonrisa</span> · <span translate="no">fporunasonrisa.org</span></p>
+      <div class="footer__bottom">
+        <p>© 2026 <span translate="no">Fundación Por Una Sonrisa</span> · fporunasonrisa.org</p>
+        <p>Buenaventura, Valle del Cauca, Colombia</p>
+      </div>
     </div>
   </footer>
 
+  <!-- Buscador rápido instantáneo (Ctrl+K) -->
+  <dialog id="searchDialog" class="search-dialog" aria-label="Buscar en el sitio" closedby="any">
+    <div class="search-dialog__bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input type="search" id="searchInput" placeholder="Buscar programa, comunidad, DIAN o aporte…" autocomplete="off">
+      <form method="dialog">
+        <button type="submit" class="cinema-dialog__close" aria-label="Cerrar buscador">Esc</button>
+      </form>
+    </div>
+    <ul class="search-results" id="searchResults"></ul>
+    <p class="search-empty" id="searchEmpty" hidden>No hay coincidencias. Prueba con “Vivienda”, “La Sierpe” o “DIAN”.</p>
+  </dialog>
+
   <div id="a11yAnnouncer" class="visually-hidden" aria-live="polite"></div>
-  <script type="module" src="app.js?v=202605"></script>
+  <script type="module" src="app.js?v=20261233"></script>
 </body>
 </html>

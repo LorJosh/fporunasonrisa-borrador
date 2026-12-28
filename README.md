@@ -6,7 +6,7 @@ Borrador técnico y editorial para modernizar el sitio web de **Fundación Por U
 - **Repositorio:** https://github.com/LorJosh/fporunasonrisa-borrador
 - **Vista previa local:** ejecuta `node dev-server.mjs` dentro de esta carpeta y abre `http://localhost:4173/`.
 
-> **Aviso:** Este repositorio es un **borrador público bloqueado a buscadores** (`noindex, nofollow`). Contiene clips provisionales de video, porcentajes orientativos y formularios en modo vista previa con redirección a WhatsApp oficial. **No debe pasar a `fporunasonrisa.org` sin completar la lista de pendientes de producción** al final de este documento.
+> **Aviso:** Este repositorio es un **borrador público bloqueado a buscadores** (`noindex, nofollow`). Contiene clips provisionales de video, fichas verificables pendientes de publicación y formularios en modo vista previa con redirección a WhatsApp oficial. No publica porcentajes financieros ni equivalencias de costo sin respaldo. **No debe pasar a `fporunasonrisa.org` sin completar `PENDIENTES_FUNDACION.md` y la lista de pendientes de producción** al final de este documento.
 
 ---
 
@@ -55,11 +55,44 @@ Se evaluaron **16 referentes** (13 auditados en navegador real en `360 / 375 / 7
    - Comparador *Antes / Después* de *Viviendas Dignas* con barrido automático inicial al entrar en pantalla, botones táctiles rápidos y visor Lightbox nativo (`<dialog closedby="any">`).
    - Carta náutica batimétrica propia de Bahía Málaga (`3°57′N 77°19′W`) en PC y selector de las 4 comunidades sin recorte en móvil (`375 px`).
 2. **Viabilidad jurídica, tributaria y operativa (Colombia / ESAL / Wompi):**
-   - Eliminación de doble conteo en la calculadora de donación (reparto proporcional exacto del `100 %` del monto o asignación puntual a *Vivienda #9* / *Próxima Brigada Médica*).
+   - Calculadora sin repartos numéricos inventados: muestra el destino elegido (*Fondo Común* con sus 5 frentes, o *Vivienda #9*) y solo publicará equivalencias cuando existan costos unitarios verificados.
    - Transparencia en modo `USD`: muestra la referencia aproximada y aclara que Wompi liquida el cobro en **COP**.
    - Estimador orientativo del **25 % de descuento tributario en renta** (Art. 257 E.T., declarantes en Colombia, sujeto a vigencia RTE DIAN) y validación dinámica obligatoria de Cédula/NIT al marcar *Certificado de Donación*.
    - Autorización obligatoria **Ley 1581 de 2012** en los **3 formularios** (`Apadrinar`, `Voluntariado Médico`, `Alianzas`), política expresa de **cancelación de recurrencia mensual** (sin permanencia, aviso con 3 días hábiles) y dosier empresarial imprimible (`@media print`).
    - Cero formularios "muertos": en modo borrador estático, tras validar datos entregan enlace directo al WhatsApp oficial de la Fundación.
+
+### Iteración v6 (auditoría de diseño y conversión)
+
+- **Hero orientado a acción:** H1 fijo (*«Ningún niño de Bahía Málaga come solo.»*) para no mutar el encabezado principal; la línea de apoyo rota con las escenas. CTA primario `Apadrinar ahora` y `Ver documental` como acción secundaria; el CTA de navegación pasa de `Súmate` a `Apadrinar`.
+- **Respaldo visible antes de pedir:** franja `ESAL · RTE DIAN · Certificado Art. 257 E.T. · Gestión 100 % voluntaria` bajo las cifras de impacto.
+- **Programas con un solo marcado:** tarjetas deslizables (cuadrícula 2×2 en tablet) en pantallas pequeñas e índice editorial interactivo `01–04` con imagen fija en escritorio; los cuatro frentes tienen CTA y un único origen de contenido.
+- **Viviendas Dignas con siguiente hito:** meta `8/75` visible y banda de la Vivienda #9 con enlace directo a Súmate (`?destino=vivienda`).
+- **Calculadora de impacto en portada:** Fondo Común / Vivienda #9, montos de `$50.000` a `$500.000`; precarga monto y destino en `/sumate` mediante `?monto=...&destino=...`.
+- **En terreno:** flechas clicables en móvil; en escritorio las tres piezas se muestran en cuadrícula, sin carrusel.
+- **Accesibilidad:** texto único `Pausar movimiento`; pines decorativos del mapa fuera del árbol accesible (`aria-hidden`, `tabindex="-1"`) y botones de comunidad con `aria-pressed`; `html-validate` y `node --check` en Exit `0`.
+- **Activos locales:** imágenes propias en `assets/images/` (~960 KB) para eliminar la dependencia de WordPress y reducir peticiones externas.
+- **Límites que siguen abiertos:** el pago Wompi no está conectado (los formularios derivan a WhatsApp), los porcentajes son orientativos, no hay PDFs ESAL públicos, equipo nominal ni crónicas largas, y no se ejecutó Lighthouse externo ni prueba con lector de pantalla real.
+
+### Iteración v7 (rework editorial y trazabilidad)
+
+- **Sistema visual editorial (`editorial.css`, cargada después de `styles.css`):** tres roles tipográficos (serif Newsreader para titulares y citas, sans Plus Jakarta Sans para cuerpo/UI, mono IBM Plex Mono para coordenadas, fechas y numeración), titulares con `clamp()` y `tabular-nums`, divisores *hairline*, esquinas de 0–4 px, superficies alternadas papel cálido / tinta profunda y una sola curva de movimiento (`cubic-bezier(0.22, 1, 0.36, 1)`).
+- **Portada en 10 capítulos:** hero full-bleed oscuro con titular fijo, CTA dual y micro-franja ESAL/RTE DIAN/Art. 257 E.T.; manifiesto 2008 + Fondo Común + cifras `141 / 4 / 18 / 100 %`; línea de tiempo `2008 → 2016 → 2021 → 2026 → Meta 75`; programas `01–04` con índice y vista fija en escritorio (deck deslizable en móvil); Viviendas `08 / 75` con comparador Antes/Mitad/Después/Ampliar y registro explorable de 75 hogares (`#9` como meta activa, entregadas sin ficha inventada); pausa de cita y dos crónicas reales en preparación; atlas de 4 comunidades; collage asimétrico *En terreno*; calculadora dual *Personas / Empresas · RSE*; cierre y footer alineados.
+- **Calculadora sin cifras inventadas:** montos `$50.000` a `$200.000`, `$500.000` como aporte extendido y campo *Otro valor* (50.000–500.000, paso 10.000). En *Personas* muestra Fondo Común (5 frentes) o Vivienda #9; en *Empresas* muestra Certificado de Donación DIAN (Art. 257 E.T.) y enlace a `sumate.html?perfil=empresa`. `aria-live="polite"` en resultado y cambio de perfil; el objeto `COSTOS_UNITARIOS` queda vacío hasta recibir costos reales.
+- **`sumate.html`:** mismo sistema visual; lee `?monto=`, `?destino=` y `?perfil=empresa`; pestañas con `role="group"` + `aria-pressed`; conserva el flujo honesto a WhatsApp y no simula pasarela Wompi.
+- **`transparencia.html`:** portal institucional con índice lateral fijo (horizontal en móvil) y estado activo por `IntersectionObserver`; cuatro módulos (Fondo Común, alianzas y gobernanza, documentación pública, datos y cancelación). Los documentos sin PDF se etiquetan como *Disponible bajo solicitud oficial* o *Pendiente de publicación*; no hay barras porcentuales ni cifras sin auditar.
+- **Accesibilidad:** `html-validate`, `node --check app.js` y `git diff --check` en Exit `0`; modales `<dialog>` nativos con cierre por `Escape` y retorno de foco al botón que los abrió (probado con teclado real en el visor documental y el lightbox); `Pausar movimiento` manual pausa el video del hero y desactiva animaciones; `Alto contraste` cambia a papel blanco, tinta negra y bordes negros; contraste AA calculado para los pares de texto principales (mínimo 5.59:1 en `#B81D2B` sobre papel).
+- **`PENDIENTES_FUNDACION.md`:** inventario de las 14 imágenes locales con resolución medida, uso actual y recomendación HD; costos unitarios requeridos para activar equivalencias; datos legales, PDFs, fichas de viviendas 1–8 y crónicas pendientes.
+- **Límites reales de esta iteración:** sin commit, push ni despliegue; sin Lighthouse externo, axe-core completo, lector de pantalla real ni dispositivos físicos; Wompi sigue sin conectar; las cifras de avance y documentos faltantes dependen de la Fundación.
+
+### Iteración v8 (rework visual 85/10/5 y nivelación de subpáginas)
+
+- **Nuevo sistema visual `85/10/5` en `styles.css` (reescrito):** lienzo neutro `#F4F4F2`, tarjetas blancas con borde `1px solid rgba(17,18,20,0.09)`, tinta carbón `#111214`, secundarios `#4B4F56` y un solo acento terracota `#C43E2B`. Se retiró la paleta marino/crema/oro, la serif Newsreader, las cursivas doradas y el glassmorphism. Tipografía Plus Jakarta Sans (display y UI) + IBM Plex Mono (coordenadas, fechas, numeración y duración), con la última palabra del titular en acento.
+- **Portada en 10 capítulos:** hero split sin texto sobre rostros; bento de 6 métricas; manifiesto 2008 + Fondo Común + fotografía de voluntariado; línea de tiempo `2008 → 2016 → 2021 → 2022 (Miramar) → 2026 → Meta 75`; programas `01–04` como índice interactivo con vista fija; Viviendas con contador partido `08 / 75`, comparador **honesto “Antes / En obra”** (no existe foto de vivienda terminada) y registro de 75 hogares; pausa editorial con cita y dos crónicas en preparación; atlas oscuro de 4 comunidades; collage asimétrico *En terreno*; configurador en 2 columnas con foto viva, slider y tabla alineada; FAQ en acordeón; footer negro sólido.
+- **Cabecera y pie idénticos en las 3 páginas:** `Programas · Viviendas · Bahía Málaga · En terreno · Transparencia`, botón `Apadrinar` y opciones de lectura (`Texto grande`, `Alto contraste`, `Pausar movimiento`).
+- **`sumate.html` y `transparencia.html` niveladas:** `editorial.css` reescrito para las subpáginas; 4 tarjetas de ruta, hub con pestañas, foto viva según destino, formularios conservados y flujo honesto (Wompi en integración; el aporte se coordina por WhatsApp). Transparencia mantiene el índice lateral fijo y 4 módulos.
+- **Correcciones visuales:** rostros del hero sin superposición, foto de vivienda de madera etiquetada como “casa a reemplazar” (no como vivienda terminada), desglose de calculadora alineado etiqueta/valor, sin bloques oscuros en conflicto antes del atlas y collage asimétrico en *En terreno*.
+- **`PENDIENTES_FUNDACION.md`:** inventario actualizado con el uso real de cada imagen y el faltante de una foto HD de vivienda terminada para completar el comparador.
+- **Una curva de movimiento** (`cubic-bezier(0.22, 1, 0.36, 1)`), soporte de `prefers-reduced-motion` y botón `Pausar movimiento`. Sin commit, push ni despliegue en esta iteración.
 
 ---
 
@@ -75,7 +108,7 @@ Este borrador resuelve el diseño, la estructura multipágina y el frontend base
 
 ### B. Documentación legal, contable y tributaria ESAL
 - [ ] **Publicar datos institucionales oficiales:** incorporar el **NIT oficial**, correo corporativo propio (ej. `contacto@fporunasonrisa.org`), teléfono oficial y dirección/ciudad de notificación en el footer y en `/transparencia`.
-- [ ] **Reemplazar porcentajes orientativos por cifras contables auditadas:** las barras `45 / 20 / 15 / 12 / 8 %` en `transparencia.html` son referenciales; deben actualizarse con los Estados Financieros reales certificados por contador/revisor fiscal.
+- [ ] **Publicar porcentajes de distribución solo con cierre contable certificado:** hoy la web no muestra porcentajes por frente para no inventar cifras; se incorporarán cuando existan los Estados Financieros certificados por contador/revisor fiscal.
 - [ ] **Adjuntar los PDFs públicos ESAL reales:** subir y enlazar en `transparencia.html` el Certificado de Existencia vigente, RUT actualizado (RTE DIAN Casilla 53 Código 04), Estados Financieros e Informe de Gestión Anual.
 - [ ] **Revisión legal final de Habeas Data y Términos:** validar con asesor jurídico/contador el texto completo de Política de Tratamiento de Datos (Ley 1581 / Decreto 1377), política de reversión/retracto y tiempos de emisión del Certificado Art. 257 E.T.
 
@@ -96,5 +129,5 @@ Este borrador resuelve el diseño, la estructura multipágina y el frontend base
 
 ### E. Mejoras recomendadas para una segunda fase
 - [ ] **Versión completa en inglés (`/en/`) + recaudo internacional real en USD:** solo cuando el contenido en español esté 100 % cerrado, evaluando PayPal/Stripe/GlobalGiving para donantes en EE. UU. y Europa.
-- [ ] **Bitácora auditable de las 8 viviendas entregadas:** ficha individual por casa (año, comunidad, antes/después) y mecanismo simple (`JSON` o CMS ligero) para que el equipo voluntario publique avances trimestrales sin editar HTML.
+- [ ] **Fichas verificables de las 8 viviendas entregadas:** el registro `08 / 75` ya existe y muestra *Ficha verificable pendiente de publicación*; falta cargar por casa año, comunidad y evidencia para enlazarlas, y definir un mecanismo simple (`JSON` o CMS ligero) para avances trimestrales sin editar HTML.
 - [ ] **Limpieza de repositorio temporal:** eliminar o pasar a privado `LorJosh/fporunasonrisa-borrador` cuando el dominio definitivo esté en producción.
