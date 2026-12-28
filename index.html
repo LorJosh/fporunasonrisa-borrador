@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Remove noindex before production deploy on fporunasonrisa.org -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fundación Por Una Sonrisa · Bahía Málaga, Pacífico colombiano</title>
+  <meta
+    name="description"
+    content="Fundación Por Una Sonrisa (Bahía Málaga, Buenaventura). 18 años acompañando a 141 niños del Pacífico colombiano en alimentación, educación, salud y viviendas dignas."
+  >
+  <link rel="canonical" href="https://fporunasonrisa.org/">
+  <meta property="og:title" content="Fundación Por Una Sonrisa · Bahía Málaga, Buenaventura">
+  <meta property="og:description" content="18 años acompañando a 141 niños de La Sierpe, Miramar, La Plata y Mangaña en alimentación diaria, salud, educación y viviendas dignas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fporunasonrisa.org/">
+  <meta property="og:image" content="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp">
+  <meta property="og:locale" content="es_CO">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fporunasonrisa.org" crossorigin>
+  <link rel="preload" as="image" href="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp" fetchpriority="high">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Fundación Por Una Sonrisa – Pacífico Colombiano",
+      "url": "https://fporunasonrisa.org/",
+      "logo": "https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png",
+      "foundingDate": "2008",
+      "description": "Entidad Sin Ánimo de Lucro (ESAL) en Colombia que acompaña desde 2008 a 141 niños y 4 comunidades de Bahía Málaga en Buenaventura.",
+      "areaServed": {
+        "@type": "Place",
+        "name": "Bahía Málaga, Buenaventura, Valle del Cauca, Colombia"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Clean Mobile-First Header (Logo + Súmate + Menú on Mobile; Full Nav on Desktop) -->
+  <header class="site-header" id="inicio">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Fundación Por Una Sonrisa, volver al inicio">
+        <img
+          src="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png"
+          alt="Fundación Por Una Sonrisa"
+          width="512"
+          height="236"
+          class="brand__logo"
+        >
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="#mision">Nuestra labor</a></li>
+          <li><a href="#viviendas">Viviendas Dignas</a></li>
+          <li><a href="#territorio">Bahía Málaga</a></li>
+          <li><a href="#historias">Historias</a></li>
+          <li><a href="transparencia.html">Transparencia</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          type="button"
+          class="icon-util-btn desktop-only"
+          id="a11yToggle"
+          aria-expanded="false"
+          aria-controls="a11yPanel"
+          aria-label="Opciones de lectura y accesibilidad"
+          title="Accesibilidad"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M5 9h14M12 9v11M9 20l3-6 3 6"></path>
+          </svg>
+        </button>
+        <a href="sumate.html" class="nav-cta">Súmate</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="Abrir menú de navegación"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="a11y-drawer" id="a11yPanel" hidden>
+      <div class="container a11y-drawer__inner">
+        <span class="a11y-drawer__label">Opciones de lectura:</span>
+        <div class="a11y-drawer__btns">
+          <button type="button" class="a11y-chip" data-a11y-toggle="large-text" aria-pressed="false">Texto grande</button>
+          <button type="button" class="a11y-chip" data-a11y-toggle="high-contrast" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="a11y-chip" data-a11y-toggle="reduce-motion" aria-pressed="false">Pausar movimiento</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil" hidden>
+      <div class="container mobile-nav__inner">
+        <a href="#mision">Nuestra labor</a>
+        <a href="#viviendas">Viviendas Dignas</a>
+        <a href="#territorio">Bahía Málaga</a>
+        <a href="#historias">Historias</a>
+        <a href="transparencia.html">Transparencia</a>
+        <a href="sumate.html">Súmate</a>
+        <div class="mobile-a11y">
+          <span>Lectura accesible</span>
+          <div class="mobile-a11y__btns">
+            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="large-text" aria-pressed="false">Texto grande</button>
+            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="high-contrast" aria-pressed="false">Alto contraste</button>
+            <button type="button" class="a11y-chip a11y-chip--light" data-a11y-toggle="reduce-motion" aria-pressed="false">Pausar video</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- SECTION 1: COMPACT FULL-BLEED EDITORIAL CINEMA HERO (Fits <= 1 Viewport on Mobile & Desktop) -->
+    <section class="hero-stage" aria-labelledby="hero-heading">
+      <!-- Replace assets/videos/clip-*.mp4 and .webm with real 1080p field videos -->
+      <div class="hero-canvas">
+        <video
+          id="heroVideo"
+          class="hero-canvas__video hero-canvas__video--s0"
+          muted
+          loop
+          playsinline
+          width="960"
+          height="540"
+          poster="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp"
+        >
+          <source src="assets/videos/clip-comedor.webm" type="video/webm">
+          <source src="assets/videos/clip-comedor.mp4" type="video/mp4">
+          <track src="assets/videos/hero-es.vtt" kind="captions" srclang="es" label="Español">
+        </video>
+        <div class="hero-canvas__scrim" aria-hidden="true"></div>
+
+        <div class="container hero-canvas__inner">
+          <div class="hero-editorial">
+            <h1 id="hero-heading" class="hero-editorial__title">
+              18&nbsp;años caminando junto a Bahía Málaga.
+            </h1>
+            <p class="hero-editorial__lead" id="heroSceneLead">
+              Acompañamos a 141&nbsp;niños del Pacífico colombiano con alimentación diaria, educación, salud y vivienda digna.
+            </p>
+            <div class="hero-editorial__actions">
+              <button type="button" class="btn btn--gold btn--lg" id="openCinemaModal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                Ver documental
+              </button>
+              <a href="#mision" class="hero-text-link">Conoce nuestra labor</a>
+            </div>
+          </div>
+
+          <div class="hero-rail">
+            <div class="hero-dots" role="tablist" aria-label="Escenas de portada">
+              <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" data-scene="0" aria-label="Escena 1: Comedor Escolar"></button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="1" aria-label="Escena 2: Territorio Pacífico"></button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="2" aria-label="Escena 3: Misión Médica"></button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="3" aria-label="Escena 4: Viviendas Dignas"></button>
+            </div>
+            <button
+              type="button"
+              class="hero-pause-btn"
+              id="heroVideoToggle"
+              aria-label="Pausar video de portada"
+              aria-pressed="false"
+              title="Pausar o reproducir"
+            >
+              <svg id="heroPauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+              <svg id="heroPlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Desktop Editorial Chapter Strip (Hidden on Mobile to keep Hero <= 1 screen!) -->
+        <div class="container hero-chapters">
+          <button type="button" class="chapter-btn is-active" data-scene="0">
+            <span class="chapter-btn__bar"><span></span></span>
+            <strong>Comedor escolar</strong>
+            <span>Nutrición diaria todo el año</span>
+          </button>
+          <button type="button" class="chapter-btn" data-scene="1">
+            <span class="chapter-btn__bar"><span></span></span>
+            <strong>Trabajo con las familias</strong>
+            <span>4&nbsp;comunidades desde 2008</span>
+          </button>
+          <button type="button" class="chapter-btn" data-scene="2">
+            <span class="chapter-btn__bar"><span></span></span>
+            <strong>Misión Médica</strong>
+            <span>Brigadas y consultas virtuales</span>
+          </button>
+          <button type="button" class="chapter-btn" data-scene="3">
+            <span class="chapter-btn__bar"><span></span></span>
+            <strong>Viviendas Dignas</strong>
+            <span>8&nbsp;de 75&nbsp;hogares construidos</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MISSION STATEMENT & ARCHITECTURAL FIGURES -->
+    <section class="manifesto" id="mision" aria-labelledby="manifesto-heading">
+      <div class="container manifesto__inner reveal-entry">
+        <h2 id="manifesto-heading" class="manifesto__quote">
+          No asistimos desde afuera: caminamos con las familias para que <em>cada niño</em> crezca con alimento, escuela y un techo <em>digno</em>.
+        </h2>
+        <p class="manifesto__sub">
+          Las comunidades del Pacífico aportan sus saberes, liderazgo y mano de obra; nuestro equipo voluntario articula los recursos y aliados para hacerlo sostenible.
+        </p>
+
+        <dl class="figures-bar" id="impactStrip">
+          <div class="figures-bar__item">
+            <dt>Niños en el Fondo Común</dt>
+            <dd><span class="count-num" data-target="141">141</span></dd>
+          </div>
+          <div class="figures-bar__item">
+            <dt>Comunidades en la bahía</dt>
+            <dd><span class="count-num" data-target="4">4</span></dd>
+          </div>
+          <div class="figures-bar__item">
+            <dt>Años desde 2008</dt>
+            <dd><span class="count-num" data-target="18">18</span></dd>
+          </div>
+          <div class="figures-bar__item">
+            <dt>Gestión voluntaria</dt>
+            <dd><span class="count-num" data-target="100" data-suffix=" %">100&nbsp;%</span></dd>
+          </div>
+          <div class="figures-bar__item">
+            <dt>Voluntarios activos</dt>
+            <dd><span class="count-num" data-target="12" data-prefix="+">+12</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STAGGERED EDITORIAL BANDS (Unique Photos, Crisp Non-Repeating Copy) -->
+    <section class="editorial-chapters" aria-labelledby="chapters-heading">
+      <h2 id="chapters-heading" class="visually-hidden">Programas de Fundación Por Una Sonrisa</h2>
+
+      <article class="feature-band">
+        <div class="container feature-band__grid reveal-entry">
+          <div class="feature-band__panel">
+            <p class="feature-band__kicker">Alimentación y educación</p>
+            <h3>Un fondo común donde ningún niño queda atrás</h3>
+            <p>
+              Aseguramos desayuno y almuerzo de lunes a viernes durante todo el año —incluyendo vacaciones, Navidad y paros cívicos—, junto con becas, uniformes, útiles escolares y portátiles.
+            </p>
+            <a href="#territorio" class="circle-action">
+              <span class="circle-action__icon" aria-hidden="true">→</span>
+              <span>Ver dónde operamos</span>
+            </a>
+          </div>
+          <figure class="feature-band__media">
+            <img
+              src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda1.jpg"
+              alt="Niños compartiendo alimentos en el comedor escolar comunitario"
+              width="519"
+              height="414"
+              loading="lazy"
+            >
+            <figcaption>Alimentación escolar equitativa para las 4 comunidades de Bahía Málaga.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="feature-band feature-band--sand">
+        <div class="container feature-band__grid feature-band__grid--reverse reveal-entry">
+          <div class="feature-band__panel">
+            <p class="feature-band__kicker">Salud en territorio</p>
+            <h3>5&nbsp;jornadas médicas presenciales y atención virtual</h3>
+            <p>
+              Junto a la Secretaría de Salud de Buenaventura, la Armada Nacional y especialistas de Cali y Bogotá, llevamos consulta médica, medicamentos y reposición mensual de botiquines.
+            </p>
+            <a href="sumate.html?tab=voluntariado" class="circle-action">
+              <span class="circle-action__icon" aria-hidden="true">→</span>
+              <span>Sumarme como especialista</span>
+            </a>
+          </div>
+          <figure class="feature-band__media">
+            <img
+              src="https://fporunasonrisa.org/wp-content/uploads/2024/01/04-1.webp"
+              alt="Personal médico voluntario atendiendo a familias en jornada de salud"
+              width="1000"
+              height="745"
+              loading="lazy"
+            >
+            <figcaption>Brigadas multidisciplinarias y consultas virtuales permanentes.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4: VIVIENDAS DIGNAS — INTERACTIVE BEFORE/AFTER WITH TAP FALLBACK -->
+    <section class="section section--light" id="viviendas" aria-labelledby="viviendas-heading">
+      <div class="container housing-editorial reveal-entry">
+        <div class="housing-editorial__copy">
+          <p class="feature-band__kicker">Viviendas Dignas</p>
+          <h2 id="viviendas-heading" class="editorial-h2">
+            De madera húmeda y pisos de tierra a hogares seguros
+          </h2>
+          <p class="prose">
+            Reemplazamos viviendas en riesgo de colapso por espacios firmes e independientes. Muchos niños pisaron cerámica por primera vez en su propia casa.
+          </p>
+
+          <div class="goal-minimal">
+            <div class="goal-minimal__head">
+              <strong>8 de 75 viviendas construidas</strong>
+              <span>67 familias por alcanzar</span>
+            </div>
+            <progress class="goal-progress" value="8" max="75" aria-label="8 de 75 viviendas dignas construidas">8 de 75</progress>
+          </div>
+
+          <blockquote class="editorial-quote">
+            <p>“Alba Cecilia hoy puede brindarle a sus 3&nbsp;niñas una vivienda digna, seca y segura.”</p>
+            <footer>Historia real del programa en Bahía Málaga</footer>
+          </blockquote>
+
+          <div class="field-log">
+            <p class="field-log__title">Registro verificable de obras (ejemplos en terreno)</p>
+            <div class="field-log__list">
+              <button
+                type="button"
+                class="field-log__btn"
+                data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
+                data-lightbox-title="Vivienda entregada · Familia de Alba Cecilia"
+                data-lightbox-meta="Bahía Málaga · Programa Viviendas Dignas (8 de 75)"
+                data-lightbox-desc="Reemplazo completo de estructura en madera húmeda y piso de tierra por una vivienda seca, firme e independiente."
+              >
+                <span><strong>Casa #1 · Alba Cecilia</strong><small>Bahía Málaga · Antes y después</small></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button
+                type="button"
+                class="field-log__btn"
+                data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner4.webp"
+                data-lightbox-title="Comedor escolar en ladrillo y cerámica"
+                data-lightbox-meta="La Sierpe · 2016 (madera) → 2021 (ladrillo)"
+                data-lightbox-desc="Construido junto a las familias para asegurar alimentación diaria digna de lunes a viernes."
+              >
+                <span><strong>Comedor La Sierpe</strong><small>2016 en madera → 2021 en ladrillo</small></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button
+                type="button"
+                class="field-log__btn"
+                data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner5.webp"
+                data-lightbox-title="Comedor escolar de Miramar"
+                data-lightbox-meta="Miramar · Abierto el 4 de octubre de 2022"
+                data-lightbox-desc="Amplía los desayunos y almuerzos a niños y jóvenes de las cuatro comunidades de la bahía."
+              >
+                <span><strong>Comedor Miramar</strong><small>Octubre 2022 · Cobertura en la bahía</small></span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-wrap">
+          <div class="compare-stage">
+            <img
+              src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
+              alt="Vivienda digna construida y segura en Bahía Málaga"
+              width="1000"
+              height="745"
+              decoding="async"
+              class="compare-img"
+            >
+            <div class="compare-before" id="compareBefore">
+              <img
+                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/02.webp"
+                alt="Vivienda anterior en madera deteriorada por la humedad"
+                width="1000"
+                height="745"
+                decoding="async"
+                class="compare-img"
+              >
+            </div>
+            <span class="compare-pill compare-pill--before">Antes</span>
+            <span class="compare-pill compare-pill--after">Después</span>
+            <div class="compare-divider" id="compareDivider" aria-hidden="true">
+              <span class="compare-knob">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"></path>
+                </svg>
+              </span>
+            </div>
+            <label for="compareRange" class="visually-hidden">Comparar antes y después de vivienda digna</label>
+            <input type="range" id="compareRange" class="compare-range" min="5" max="95" value="50">
+          </div>
+          <!-- Accessible Tap Alternative for Mobile Thumbs (Vercel WIG) -->
+          <div class="compare-quick" role="group" aria-label="Vistas rápidas del comparador">
+            <button type="button" class="quick-pill" data-compare-set="90">Ver Antes</button>
+            <button type="button" class="quick-pill is-active" data-compare-set="50">Mitad</button>
+            <button type="button" class="quick-pill" data-compare-set="10">Ver Después</button>
+          </div>
+          <button
+            type="button"
+            class="compare-zoom"
+            data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
+            data-lightbox-title="Vivienda digna construida en Bahía Málaga"
+            data-lightbox-meta="Programa Viviendas Dignas · 8 de 75 hogares entregados"
+            data-lightbox-desc="Evidencia fotográfica en terreno. Al hacer clic puedes ampliar los detalles constructivos de la vivienda terminada."
+          >
+            Ampliar foto en pantalla completa ↗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: TERRITORY ATLAS (Zero Pin Overlap on Mobile!) -->
+    <section class="section section--navy" id="territorio" aria-labelledby="territorio-heading">
+      <div class="container reveal-entry">
+        <header class="editorial-header editorial-header--light">
+          <p class="feature-band__kicker feature-band__kicker--gold">Territorio · Buenaventura</p>
+          <h2 id="territorio-heading" class="editorial-h2">
+            4&nbsp;comunidades unidas por el mar
+          </h2>
+          <p class="editorial-intro">
+            Aunque el acceso a agua potable y energía es limitado, cada comunidad impulsa sus propios avances. Conoce la ruta logística y el trabajo en cada punto de la bahía:
+          </p>
+        </header>
+
+        <ol class="route-steps" aria-label="Ruta logística desde Buenaventura hasta Bahía Málaga">
+          <li class="route-step">
+            <span class="route-step__num">01</span>
+            <div>
+              <strong>Muelle de Buenaventura</strong>
+              <p>Acopio de alimentos, útiles, medicamentos y materiales de obra.</p>
+            </div>
+          </li>
+          <li class="route-step">
+            <span class="route-step__num">02</span>
+            <div>
+              <strong>Travesía marítima en lancha</strong>
+              <p>Acceso únicamente por mar; sin vías terrestres ni hospital local.</p>
+            </div>
+          </li>
+          <li class="route-step">
+            <span class="route-step__num">03</span>
+            <div>
+              <strong>4&nbsp;comunidades en Bahía Málaga</strong>
+              <p>Entrega directa y trabajo conjunto en La Sierpe, Miramar, La Plata y Mangaña.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="territory-layout">
+          <section class="map-box" aria-label="Mapa de Bahía Málaga">
+            <svg class="bahia-svg" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="640" height="420" fill="#101E3A" />
+              <path d="M0 305 C130 280, 225 345, 360 300 C475 265, 550 315, 640 288 L640 420 L0 420 Z" fill="#172A50" />
+              <path d="M0 355 C150 330, 270 385, 420 345 C520 322, 585 360, 640 345 L640 420 L0 420 Z" fill="#1E3563" />
+              <path
+                d="M165 38 C242 22, 342 42, 424 32 C518 22, 592 52, 640 92 L640 264 C568 242, 520 274, 464 248 C418 226, 424 176, 370 172 C314 168, 298 220, 240 226 C176 232, 130 198, 118 148 C106 94, 128 46, 165 38 Z"
+                fill="#155947"
+                stroke="#2F9376"
+                stroke-width="1.5"
+              />
+              <path
+                d="M274 256 C315 242, 364 254, 372 280 C378 306, 330 320, 288 310 C258 302, 246 268, 274 256 Z"
+                fill="#124C3D"
+                stroke="#2F9376"
+                stroke-width="1.2"
+              />
+              <path d="M218 158 Q276 218 322 276 Q386 235 438 184 Q470 138 505 124" stroke="#F2B705" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 5" />
+              <text x="38" y="384" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">OCÉANO PACÍFICO · RUTA EN LANCHA DESDE BUENAVENTURA</text>
+              <text x="38" y="46" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="12">3°57′N 77°19′W</text>
+            </svg>
+
+            <!-- Floating pins render ONLY at >= 768px so mobile never collides! -->
+            <button type="button" class="map-pin pin-sierpe is-active" data-community="sierpe" aria-pressed="true">
+              <span class="map-pin__dot" aria-hidden="true"></span>La Sierpe
+            </button>
+            <button type="button" class="map-pin pin-miramar" data-community="miramar" aria-pressed="false">
+              <span class="map-pin__dot" aria-hidden="true"></span>Miramar
+            </button>
+            <button type="button" class="map-pin pin-plata" data-community="plata" aria-pressed="false">
+              <span class="map-pin__dot" aria-hidden="true"></span>La Plata
+            </button>
+            <button type="button" class="map-pin pin-mangana" data-community="mangana" aria-pressed="false">
+              <span class="map-pin__dot" aria-hidden="true"></span>Mangaña
+            </button>
+          </section>
+
+          <div class="territory-panel" aria-live="polite">
+            <div class="comm-tabs" role="tablist" aria-label="Seleccionar comunidad">
+              <button type="button" class="comm-tab is-active" role="tab" aria-selected="true" data-community="sierpe">La Sierpe</button>
+              <button type="button" class="comm-tab" role="tab" aria-selected="false" data-community="miramar">Miramar</button>
+              <button type="button" class="comm-tab" role="tab" aria-selected="false" data-community="plata">La Plata</button>
+              <button type="button" class="comm-tab" role="tab" aria-selected="false" data-community="mangana">Mangaña</button>
+            </div>
+
+            <article class="dispatch-editorial" id="dispatchCard">
+              <img
+                id="commImg"
+                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner4.webp"
+                alt="Comedor escolar construido en ladrillo y cerámica en La Sierpe"
+                width="1000"
+                height="563"
+                loading="lazy"
+                class="dispatch-editorial__img"
+              >
+              <h3 id="commTitle">La Sierpe: el primer comedor en ladrillo y cerámica</h3>
+              <p id="commDesc">
+                En 2016 levantamos aquí el primer comedor escolar en madera para que los niños no comieran en el suelo. En 2021 lo reconstruimos en ladrillo y cerámica.
+              </p>
+              <ul class="dispatch-list" id="commHighlights">
+                <li>Comedor permanente en ladrillo y cerámica (2021)</li>
+                <li>Operación escolar continua de lunes a viernes</li>
+                <li>Escuela Dominical con refrigerio y valores</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: STORIES & VIDEOS (Horizontal Scroll-Snap on Mobile, 3-Col Editorial on Desktop) -->
+    <section class="section section--light" id="historias" aria-labelledby="stories-heading">
+      <div class="container reveal-entry">
+        <header class="editorial-header">
+          <p class="feature-band__kicker">Historias en terreno</p>
+          <h2 id="stories-heading" class="editorial-h2">Crónicas del Pacífico</h2>
+        </header>
+
+        <div class="stories-grid">
+          <!-- Replace assets/videos/clip-viviendas.mp4 and .webm with real clip -->
+          <article class="story-entry">
+            <button type="button" class="story-poster" data-open-clip="viviendas">
+              <img
+                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner5.webp"
+                alt="Avance comunitario de Viviendas Dignas en Bahía Málaga"
+                width="1000"
+                height="563"
+                loading="lazy"
+              >
+              <span class="story-poster__overlay" aria-hidden="true">
+                <span class="story-poster__play">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                </span>
+                <span class="story-poster__meta">Video · 0:08 · Bahía Málaga</span>
+              </span>
+            </button>
+            <p class="story-entry__cat">Viviendas Dignas</p>
+            <h3>Un techo firme construido en comunidad</h3>
+            <p>Cómo las familias y voluntarios transforman madera deteriorada en hogares seguros.</p>
+          </article>
+
+          <!-- Replace assets/videos/clip-brigada-medica.mp4 and .webm with real clip -->
+          <article class="story-entry">
+            <button type="button" class="story-poster" data-open-clip="medica">
+              <img
+                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/02-1.webp"
+                alt="Especialistas voluntarios en brigada de Misión Médica"
+                width="1000"
+                height="745"
+                loading="lazy"
+              >
+              <span class="story-poster__overlay" aria-hidden="true">
+                <span class="story-poster__play">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                </span>
+                <span class="story-poster__meta">Video · 0:08 · 5 brigadas</span>
+              </span>
+            </button>
+            <p class="story-entry__cat">Misión Médica</p>
+            <h3>Salud que cruza la bahía en lancha</h3>
+            <p>Jornadas pediátricas y acompañamiento remoto para familias sin hospital cercano.</p>
+          </article>
+
+          <article class="story-entry">
+            <button
+              type="button"
+              class="story-poster"
+              data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda3.jpg"
+              data-lightbox-title="Escuela Dominical · Valores, deporte y manualidades"
+              data-lightbox-meta="La Sierpe y Bahía Málaga · Formación integral"
+              data-lightbox-desc="Espacios semanales de convivencia con refrigerio, material didáctico y docentes comprometidos con la niñez."
+            >
+              <img
+                src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda3.jpg"
+                alt="Niños en actividades lúdicas de la Escuela Dominical"
+                width="519"
+                height="414"
+                loading="lazy"
+              >
+              <span class="story-poster__overlay" aria-hidden="true">
+                <span class="story-poster__meta">Foto documental · Ampliar ↗</span>
+              </span>
+            </button>
+            <p class="story-entry__cat">Escuela Dominical</p>
+            <h3>Valores, deporte y manualidades cada domingo</h3>
+            <p>Formación integral con refrigerio, material didáctico y docentes comprometidos.</p>
+          </article>
+        </div>
+
+        <div class="voices-strip">
+          <div class="voices-strip__head">
+            <h3>Voces del territorio</h3>
+            <p>Transcripciones preparadas para enlazar audio-testimonios reales de 30&nbsp;s grabados en terreno.</p>
+          </div>
+          <div class="voices-grid">
+            <article class="voice-card">
+              <blockquote>
+                “Antes la lluvia se metía por las tablas y dormíamos sobre tierra húmeda. Hoy mis tres niñas tienen un techo firme y un piso seco donde estudiar.”
+              </blockquote>
+              <footer>
+                <strong>Alba Cecilia</strong>
+                <span>Madre beneficiaria · Programa Viviendas Dignas (Espacio para audio real)</span>
+              </footer>
+            </article>
+            <article class="voice-card">
+              <blockquote>
+                “Llegamos en lancha con medicamentos y especialistas, pero el verdadero sostén está en las madres y líderes que mantienen vivo el comedor cada mañana.”
+              </blockquote>
+              <footer>
+                <strong>Equipo voluntario de Misión Médica</strong>
+                <span>Jornadas presenciales y telemedicina (Espacio para audio real)</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONCISE CLOSING INVITATION (Routes to /transparencia and /sumate) -->
+    <section class="section section--sand closing-invite" aria-labelledby="closing-heading">
+      <div class="container reveal-entry">
+        <h2 id="closing-heading" class="visually-hidden">Transparencia y participación</h2>
+        <div class="closing-invite__grid">
+          <article class="closing-invite__card">
+            <div>
+              <p class="feature-band__kicker">Gobernanza · ESAL Colombia</p>
+              <h3>Gestión voluntaria y cuentas abiertas</h3>
+              <p>
+                No sostenemos nómina administrativa: los recursos que ingresan a la Fundación van a los programas de Bahía Málaga. Consulta nuestra trayectoria desde 2008, Régimen Tributario Especial DIAN y Política de Datos.
+              </p>
+            </div>
+            <a href="transparencia.html" class="circle-action">
+              <span class="circle-action__icon" aria-hidden="true">→</span>
+              <span>Ver transparencia e historia</span>
+            </a>
+          </article>
+
+          <article class="closing-invite__card closing-invite__card--action">
+            <div>
+              <p class="feature-band__kicker feature-band__kicker--gold">Participación</p>
+              <h3>Súmate al trabajo en Bahía Málaga</h3>
+              <p>
+                Apoya el Fondo Común con aporte único o mensual, participa en Misión Médica o construye una alianza empresarial con Certificado de Donación (Art.&nbsp;257&nbsp;E.T.).
+              </p>
+            </div>
+            <div class="closing-invite__actions">
+              <a href="sumate.html" class="btn btn--gold btn--lg">Apadrinar o sumarme</a>
+              <a href="sumate.html?tab=voluntariado" class="hero-text-link">Voluntariado médico</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <img
+          src="https://fporunasonrisa.org/wp-content/uploads/2023/03/Logo.png"
+          alt="Fundación Por Una Sonrisa"
+          width="512"
+          height="236"
+          loading="lazy"
+          class="footer__logo"
+        >
+        <p class="footer__desc">
+          <span translate="no">Fundación Por Una Sonrisa</span> · Por un mejor Pacífico colombiano. Presencia continua desde 2008 en Bahía Málaga, Buenaventura.
+        </p>
+        <p class="footer__esal">ESAL en Régimen Tributario Especial DIAN · Buenaventura, Valle del Cauca</p>
+      </div>
+
+      <div class="footer__columns">
+        <div>
+          <h3 class="footer__title">Programas</h3>
+          <ul class="footer__links">
+            <li><a href="#mision">Fondo Común (141&nbsp;niños)</a></li>
+            <li><a href="#viviendas">Viviendas Dignas</a></li>
+            <li><a href="#territorio">Bahía Málaga</a></li>
+            <li><a href="#historias">Historias en terreno</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Gobernanza</h3>
+          <ul class="footer__links">
+            <li><a href="transparencia.html">Cuentas e historia</a></li>
+            <li><a href="transparencia.html#politica-datos">Datos y cancelación</a></li>
+            <li><a href="sumate.html#preguntas">Certificado DIAN</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer__title">Contacto</h3>
+        <ul class="footer__links">
+          <li><a href="sumate.html">Apadrinar o sumarme</a></li>
+          <li><a href="https://wa.link/n3vdrg" target="_blank" rel="noopener noreferrer">WhatsApp Apadrinamiento</a></li>
+          <li><a href="https://wa.link/sz1nx1" target="_blank" rel="noopener noreferrer">WhatsApp Institucional</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 <span translate="no">Fundación Por Una Sonrisa</span> · <span translate="no">fporunasonrisa.org</span></p>
+    </div>
+  </footer>
+
+  <!-- Native Cinema Video Modal Dialog with Clip Switcher -->
+  <dialog id="cinemaDialog" class="cinema-dialog" aria-labelledby="cinemaDialogTitle" closedby="any">
+    <div class="cinema-dialog__header">
+      <h2 id="cinemaDialogTitle">Documental en terreno · Bahía Málaga</h2>
+      <form method="dialog">
+        <button type="submit" class="cinema-dialog__close" aria-label="Cerrar reproductor de video">
+          Cerrar ✕
+        </button>
+      </form>
+    </div>
+    <div class="cinema-dialog__player">
+      <video
+        id="modalVideo"
+        controls
+        preload="none"
+        playsinline
+        width="960"
+        height="540"
+        poster="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp"
+      >
+        <source src="assets/videos/hero-bahia-malaga.webm" type="video/webm">
+        <source src="assets/videos/hero-bahia-malaga.mp4" type="video/mp4">
+        <track id="modalTrack" src="assets/videos/hero-es.vtt" kind="captions" srclang="es" label="Español">
+      </video>
+    </div>
+    <div class="cinema-playlist" role="group" aria-label="Seleccionar video documental">
+      <button type="button" class="playlist-chip is-active" data-clip="general">Resumen Bahía Málaga</button>
+      <button type="button" class="playlist-chip" data-clip="viviendas">Viviendas Dignas</button>
+      <button type="button" class="playlist-chip" data-clip="medica">Misión Médica</button>
+    </div>
+  </dialog>
+
+  <!-- Native Editorial Photo Lightbox Dialog -->
+  <dialog id="lightboxDialog" class="cinema-dialog lightbox-dialog" aria-labelledby="lightboxTitle" closedby="any">
+    <div class="cinema-dialog__header">
+      <div>
+        <h2 id="lightboxTitle">Evidencia en terreno</h2>
+        <p id="lightboxMeta" class="lightbox-meta"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="cinema-dialog__close" aria-label="Cerrar visor fotográfico">
+          Cerrar ✕
+        </button>
+      </form>
+    </div>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp" alt="Evidencia fotográfica en Bahía Málaga" width="1000" height="745">
+      <figcaption id="lightboxDesc"></figcaption>
+    </figure>
+  </dialog>
+
+  <div id="a11yAnnouncer" class="visually-hidden" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
