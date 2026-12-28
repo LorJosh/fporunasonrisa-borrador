@@ -176,7 +176,7 @@ const CLIPS = {
     title: 'Viviendas Dignas · Un techo firme en comunidad',
     webm: 'assets/videos/clip-viviendas.webm',
     mp4: 'assets/videos/clip-viviendas.mp4',
-    poster: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/banner5.webp',
+    poster: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp',
     vtt: 'assets/videos/viviendas-es.vtt'
   },
   medica: {
@@ -297,8 +297,8 @@ const COMMUNITIES = {
   sierpe: {
     title: 'La Sierpe: el primer comedor en ladrillo y cerámica',
     desc: 'En 2016 levantamos aquí el primer comedor escolar en madera para que los niños no comieran en el suelo. En 2021 lo reconstruimos en ladrillo y cerámica.',
-    img: 'https://fporunasonrisa.org/wp-content/uploads/2024/01/banner4.webp',
-    alt: 'Comedor escolar en ladrillo y cerámica en La Sierpe',
+    img: 'https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda1.jpg',
+    alt: 'Niños compartiendo alimentos en el comedor escolar de La Sierpe',
     list: ['Comedor permanente en ladrillo y cerámica (2021)', 'Operación escolar continua de lunes a viernes', 'Escuela Dominical con refrigerio y valores']
   },
   miramar: {

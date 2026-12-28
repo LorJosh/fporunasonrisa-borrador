@@ -133,25 +133,27 @@
   </header>
 
   <main id="contenido-principal">
-    <!-- SECTION 1: COMPACT FULL-BLEED EDITORIAL CINEMA HERO (Fits <= 1 Viewport on Mobile & Desktop) -->
+    <!-- SECTION 1: EDITORIAL CINEMA HERO (Mobile Split = Zero Text Over Faces; Desktop Full-Bleed Lower-Third) -->
     <section class="hero-stage" aria-labelledby="hero-heading">
       <!-- Replace assets/videos/clip-*.mp4 and .webm with real 1080p field videos -->
       <div class="hero-canvas">
-        <video
-          id="heroVideo"
-          class="hero-canvas__video hero-canvas__video--s0"
-          muted
-          loop
-          playsinline
-          width="960"
-          height="540"
-          poster="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp"
-        >
-          <source src="assets/videos/clip-comedor.webm" type="video/webm">
-          <source src="assets/videos/clip-comedor.mp4" type="video/mp4">
-          <track src="assets/videos/hero-es.vtt" kind="captions" srclang="es" label="Español">
-        </video>
-        <div class="hero-canvas__scrim" aria-hidden="true"></div>
+        <div class="hero-media">
+          <video
+            id="heroVideo"
+            class="hero-canvas__video hero-canvas__video--s0"
+            muted
+            loop
+            playsinline
+            width="1280"
+            height="720"
+            poster="https://fporunasonrisa.org/wp-content/uploads/2023/07/banner-1.webp"
+          >
+            <source src="assets/videos/clip-comedor.webm" type="video/webm">
+            <source src="assets/videos/clip-comedor.mp4" type="video/mp4">
+            <track src="assets/videos/hero-es.vtt" kind="captions" srclang="es" label="Español">
+          </video>
+          <div class="hero-canvas__scrim" aria-hidden="true"></div>
+        </div>
 
         <div class="container hero-canvas__inner">
           <div class="hero-editorial">
@@ -175,7 +177,7 @@
           <div class="hero-rail">
             <div class="hero-dots" role="tablist" aria-label="Escenas de portada">
               <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" data-scene="0" aria-label="Escena 1: Comedor Escolar"></button>
-              <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="1" aria-label="Escena 2: Territorio Pacífico"></button>
+              <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="1" aria-label="Escena 2: Trabajo con las familias"></button>
               <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="2" aria-label="Escena 3: Misión Médica"></button>
               <button type="button" class="hero-dot" role="tab" aria-selected="false" data-scene="3" aria-label="Escena 4: Viviendas Dignas"></button>
             </div>
@@ -228,7 +230,7 @@
     <section class="manifesto" id="mision" aria-labelledby="manifesto-heading">
       <div class="container manifesto__inner reveal-entry">
         <h2 id="manifesto-heading" class="manifesto__quote">
-          No asistimos desde afuera: caminamos con las familias para que <em>cada niño</em> crezca con alimento, escuela y un techo <em>digno</em>.
+          No asistimos desde afuera: caminamos con las familias para que cada niño crezca con alimento, escuela y un techo digno.
         </h2>
         <p class="manifesto__sub">
           Las comunidades del Pacífico aportan sus saberes, liderazgo y mano de obra; nuestro equipo voluntario articula los recursos y aliados para hacerlo sostenible.
@@ -278,13 +280,13 @@
           </div>
           <figure class="feature-band__media">
             <img
-              src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda1.jpg"
-              alt="Niños compartiendo alimentos en el comedor escolar comunitario"
-              width="519"
-              height="414"
+              src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner4.webp"
+              alt="Niña desayunando en el comedor escolar en ladrillo y cerámica de La Sierpe"
+              width="1000"
+              height="563"
               loading="lazy"
             >
-            <figcaption>Alimentación escolar equitativa para las 4 comunidades de Bahía Málaga.</figcaption>
+            <figcaption>Alimentación escolar equitativa para las 4&nbsp;comunidades de Bahía Málaga.</figcaption>
           </figure>
         </div>
       </article>
@@ -342,17 +344,17 @@
           </blockquote>
 
           <div class="field-log">
-            <p class="field-log__title">Registro verificable de obras (ejemplos en terreno)</p>
+            <p class="field-log__title">Obras documentadas en terreno</p>
             <div class="field-log__list">
               <button
                 type="button"
                 class="field-log__btn"
                 data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
                 data-lightbox-title="Vivienda entregada · Familia de Alba Cecilia"
-                data-lightbox-meta="Bahía Málaga · Programa Viviendas Dignas (8 de 75)"
+                data-lightbox-meta="Bahía Málaga · Viviendas Dignas (8 de 75)"
                 data-lightbox-desc="Reemplazo completo de estructura en madera húmeda y piso de tierra por una vivienda seca, firme e independiente."
               >
-                <span><strong>Casa #1 · Alba Cecilia</strong><small>Bahía Málaga · Antes y después</small></span>
+                <span><strong>Casa #1 — Alba Cecilia</strong><small>Bahía Málaga, antes y después</small></span>
                 <span aria-hidden="true">↗</span>
               </button>
               <button
@@ -374,7 +376,7 @@
                 data-lightbox-meta="Miramar · Abierto el 4 de octubre de 2022"
                 data-lightbox-desc="Amplía los desayunos y almuerzos a niños y jóvenes de las cuatro comunidades de la bahía."
               >
-                <span><strong>Comedor Miramar</strong><small>Octubre 2022 · Cobertura en la bahía</small></span>
+                <span><strong>Comedor Miramar</strong><small>Octubre 2022, cobertura en la bahía</small></span>
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -413,22 +415,24 @@
             <label for="compareRange" class="visually-hidden">Comparar antes y después de vivienda digna</label>
             <input type="range" id="compareRange" class="compare-range" min="5" max="95" value="50">
           </div>
-          <!-- Accessible Tap Alternative for Mobile Thumbs (Vercel WIG) -->
-          <div class="compare-quick" role="group" aria-label="Vistas rápidas del comparador">
-            <button type="button" class="quick-pill" data-compare-set="90">Ver Antes</button>
-            <button type="button" class="quick-pill is-active" data-compare-set="50">Mitad</button>
-            <button type="button" class="quick-pill" data-compare-set="10">Ver Después</button>
+          <!-- Accessible Unified Bar + Quiet Expand Trigger -->
+          <div class="compare-bar">
+            <div class="compare-quick" role="group" aria-label="Vistas rápidas del comparador">
+              <button type="button" class="quick-pill" data-compare-set="90">Antes</button>
+              <button type="button" class="quick-pill is-active" data-compare-set="50">Mitad</button>
+              <button type="button" class="quick-pill" data-compare-set="10">Después</button>
+            </div>
+            <button
+              type="button"
+              class="compare-zoom"
+              data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
+              data-lightbox-title="Vivienda digna construida en Bahía Málaga"
+              data-lightbox-meta="Viviendas Dignas · 8 de 75 hogares entregados"
+              data-lightbox-desc="Evidencia fotográfica en terreno de una de las viviendas terminadas junto a las familias de Bahía Málaga."
+            >
+              Ampliar ↗
+            </button>
           </div>
-          <button
-            type="button"
-            class="compare-zoom"
-            data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
-            data-lightbox-title="Vivienda digna construida en Bahía Málaga"
-            data-lightbox-meta="Programa Viviendas Dignas · 8 de 75 hogares entregados"
-            data-lightbox-desc="Evidencia fotográfica en terreno. Al hacer clic puedes ampliar los detalles constructivos de la vivienda terminada."
-          >
-            Ampliar foto en pantalla completa ↗
-          </button>
         </div>
       </div>
     </section>
@@ -471,26 +475,87 @@
         </ol>
 
         <div class="territory-layout">
-          <section class="map-box" aria-label="Mapa de Bahía Málaga">
-            <svg class="bahia-svg" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect width="640" height="420" fill="#101E3A" />
-              <path d="M0 305 C130 280, 225 345, 360 300 C475 265, 550 315, 640 288 L640 420 L0 420 Z" fill="#172A50" />
-              <path d="M0 355 C150 330, 270 385, 420 345 C520 322, 585 360, 640 345 L640 420 L0 420 Z" fill="#1E3563" />
+          <section class="map-box" aria-label="Carta náutica de Bahía Málaga">
+            <!-- Bathymetric & Coastal Cartography of Bahía Málaga (3°57'N 77°19'W) -->
+            <svg class="bahia-svg" viewBox="0 0 640 430" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="640" height="430" fill="#0C172B" />
+              <!-- Subtle Nautical Coordinate Grid -->
+              <g stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1">
+                <line x1="0" y1="86" x2="640" y2="86" />
+                <line x1="0" y1="172" x2="640" y2="172" />
+                <line x1="0" y1="258" x2="640" y2="258" />
+                <line x1="0" y1="344" x2="640" y2="344" />
+                <line x1="128" y1="0" x2="128" y2="430" />
+                <line x1="256" y1="0" x2="256" y2="430" />
+                <line x1="384" y1="0" x2="384" y2="430" />
+                <line x1="512" y1="0" x2="512" y2="430" />
+              </g>
+              <!-- Pacific Bathymetric Depth Contours -->
+              <path d="M0 290 C90 278, 170 330, 275 305 C380 280, 480 340, 640 315" stroke="#2D5588" stroke-opacity="0.35" stroke-width="1.2" />
+              <path d="M0 335 C120 318, 220 368, 350 338 C465 312, 545 362, 640 348" stroke="#2D5588" stroke-opacity="0.28" stroke-width="1" />
+              <path d="M0 378 C150 360, 290 402, 445 376 C535 360, 595 384, 640 378" stroke="#2D5588" stroke-opacity="0.22" stroke-width="1" />
+
+              <!-- Outer Pacific Headland (Península de Juanchaco / Ladrilleros) -->
               <path
-                d="M165 38 C242 22, 342 42, 424 32 C518 22, 592 52, 640 92 L640 264 C568 242, 520 274, 464 248 C418 226, 424 176, 370 172 C314 168, 298 220, 240 226 C176 232, 130 198, 118 148 C106 94, 128 46, 165 38 Z"
-                fill="#155947"
-                stroke="#2F9376"
-                stroke-width="1.5"
-              />
-              <path
-                d="M274 256 C315 242, 364 254, 372 280 C378 306, 330 320, 288 310 C258 302, 246 268, 274 256 Z"
-                fill="#124C3D"
-                stroke="#2F9376"
+                d="M72 0 L152 0 L168 38 L142 74 L165 112 L144 156 L168 202 L140 248 L108 262 L84 226 L94 176 L62 126 L80 68 Z"
+                fill="#143038"
+                stroke="#3A7E79"
+                stroke-opacity="0.7"
                 stroke-width="1.2"
               />
-              <path d="M218 158 Q276 218 322 276 Q386 235 438 184 Q470 138 505 124" stroke="#F2B705" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 5" />
-              <text x="38" y="384" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">OCÉANO PACÍFICO · RUTA EN LANCHA DESDE BUENAVENTURA</text>
-              <text x="38" y="46" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="12">3°57′N 77°19′W</text>
+              <!-- Inner Bahía Málaga Mangrove & Estuarine Mainland (La Sierpe, La Plata, Mangaña) -->
+              <path
+                d="M210 0 L640 0 L640 264 L574 252 L538 228 L508 242 L478 214 L434 222 L408 186 L362 194 L334 156 L290 174 L254 148 L216 164 L196 122 L222 86 L192 48 Z"
+                fill="#143038"
+                stroke="#3A7E79"
+                stroke-opacity="0.8"
+                stroke-width="1.3"
+              />
+              <!-- Inner Topographic Elevation Contour -->
+              <path
+                d="M274 18 C345 40, 428 24, 514 48 C562 62, 602 98, 628 148 C564 134, 518 164, 466 144 C412 124, 368 142, 316 118 C274 98, 256 54, 274 18 Z"
+                fill="none"
+                stroke="#3A7E79"
+                stroke-opacity="0.35"
+                stroke-width="1"
+                stroke-dasharray="3 4"
+              />
+              <!-- Archipiélago / Isla Miramar & Isla Palma -->
+              <path
+                d="M254 244 L298 232 L338 250 L330 282 L288 294 L252 276 Z"
+                fill="#16373F"
+                stroke="#3A7E79"
+                stroke-opacity="0.8"
+                stroke-width="1.2"
+              />
+              <path
+                d="M188 286 L216 280 L226 296 L204 306 L184 298 Z"
+                fill="#143038"
+                stroke="#3A7E79"
+                stroke-opacity="0.5"
+                stroke-width="1"
+              />
+
+              <!-- Maritime Launch Route from Buenaventura (SE) into Bahía Málaga -->
+              <path
+                d="M598 378 C510 360, 412 332, 304 274 C248 242, 224 198, 226 154 M304 274 C358 242, 410 218, 444 192 C486 158, 518 134, 536 112"
+                stroke="#F2B705"
+                stroke-opacity="0.72"
+                stroke-width="1.8"
+                stroke-dasharray="4 5"
+              />
+              <!-- Buenaventura Departure Marker -->
+              <circle cx="598" cy="378" r="4" fill="#F2B705" />
+              <text x="454" y="398" fill="#DCE5F2" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">DESDE MUELLE BUENAVENTURA</text>
+
+              <!-- Editorial Compass & Coordinates -->
+              <g stroke="#9BB5DC" stroke-opacity="0.65" stroke-width="1.2">
+                <line x1="48" y1="36" x2="48" y2="56" />
+                <path d="M44 42 L48 34 L52 42" fill="none" />
+              </g>
+              <text x="44" y="28" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">N</text>
+              <text x="68" y="48" fill="#9BB5DC" font-family="Plus Jakarta Sans, sans-serif" font-size="11">3°57′N  77°19′W · BAHÍA MÁLAGA</text>
+              <text x="34" y="398" fill="#7D98BE" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">OCÉANO PACÍFICO COLOMBIANO</text>
             </svg>
 
             <!-- Floating pins render ONLY at >= 768px so mobile never collides! -->
@@ -519,10 +584,10 @@
             <article class="dispatch-editorial" id="dispatchCard">
               <img
                 id="commImg"
-                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner4.webp"
-                alt="Comedor escolar construido en ladrillo y cerámica en La Sierpe"
-                width="1000"
-                height="563"
+                src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda1.jpg"
+                alt="Niños compartiendo alimentos en el comedor escolar de La Sierpe"
+                width="519"
+                height="414"
                 loading="lazy"
                 class="dispatch-editorial__img"
               >
@@ -554,17 +619,17 @@
           <article class="story-entry">
             <button type="button" class="story-poster" data-open-clip="viviendas">
               <img
-                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/banner5.webp"
-                alt="Avance comunitario de Viviendas Dignas en Bahía Málaga"
+                src="https://fporunasonrisa.org/wp-content/uploads/2024/01/03.webp"
+                alt="Vivienda digna construida en Bahía Málaga"
                 width="1000"
-                height="563"
+                height="745"
                 loading="lazy"
               >
               <span class="story-poster__overlay" aria-hidden="true">
                 <span class="story-poster__play">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
                 </span>
-                <span class="story-poster__meta">Video · 0:08 · Bahía Málaga</span>
+                <span class="story-poster__meta">Ver video · 0:06</span>
               </span>
             </button>
             <p class="story-entry__cat">Viviendas Dignas</p>
@@ -584,9 +649,9 @@
               >
               <span class="story-poster__overlay" aria-hidden="true">
                 <span class="story-poster__play">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
                 </span>
-                <span class="story-poster__meta">Video · 0:08 · 5 brigadas</span>
+                <span class="story-poster__meta">Ver video · 0:06</span>
               </span>
             </button>
             <p class="story-entry__cat">Misión Médica</p>
@@ -599,8 +664,8 @@
               type="button"
               class="story-poster"
               data-lightbox-src="https://fporunasonrisa.org/wp-content/uploads/2023/07/ayuda3.jpg"
-              data-lightbox-title="Escuela Dominical · Valores, deporte y manualidades"
-              data-lightbox-meta="La Sierpe y Bahía Málaga · Formación integral"
+              data-lightbox-title="Escuela Dominical — Valores, deporte y manualidades"
+              data-lightbox-meta="La Sierpe y Bahía Málaga"
               data-lightbox-desc="Espacios semanales de convivencia con refrigerio, material didáctico y docentes comprometidos con la niñez."
             >
               <img
@@ -611,40 +676,13 @@
                 loading="lazy"
               >
               <span class="story-poster__overlay" aria-hidden="true">
-                <span class="story-poster__meta">Foto documental · Ampliar ↗</span>
+                <span class="story-poster__meta">Ampliar fotografía ↗</span>
               </span>
             </button>
             <p class="story-entry__cat">Escuela Dominical</p>
             <h3>Valores, deporte y manualidades cada domingo</h3>
             <p>Formación integral con refrigerio, material didáctico y docentes comprometidos.</p>
           </article>
-        </div>
-
-        <div class="voices-strip">
-          <div class="voices-strip__head">
-            <h3>Voces del territorio</h3>
-            <p>Transcripciones preparadas para enlazar audio-testimonios reales de 30&nbsp;s grabados en terreno.</p>
-          </div>
-          <div class="voices-grid">
-            <article class="voice-card">
-              <blockquote>
-                “Antes la lluvia se metía por las tablas y dormíamos sobre tierra húmeda. Hoy mis tres niñas tienen un techo firme y un piso seco donde estudiar.”
-              </blockquote>
-              <footer>
-                <strong>Alba Cecilia</strong>
-                <span>Madre beneficiaria · Programa Viviendas Dignas (Espacio para audio real)</span>
-              </footer>
-            </article>
-            <article class="voice-card">
-              <blockquote>
-                “Llegamos en lancha con medicamentos y especialistas, pero el verdadero sostén está en las madres y líderes que mantienen vivo el comedor cada mañana.”
-              </blockquote>
-              <footer>
-                <strong>Equipo voluntario de Misión Médica</strong>
-                <span>Jornadas presenciales y telemedicina (Espacio para audio real)</span>
-              </footer>
-            </article>
-          </div>
         </div>
       </div>
     </section>

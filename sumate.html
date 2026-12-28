@@ -92,12 +92,14 @@
 
   <main id="contenido-principal">
     <section class="page-intro" aria-labelledby="donar-heading">
-      <div class="container page-intro__inner">
-        <p class="feature-band__kicker">Participación · Bahía Málaga</p>
-        <h1 id="donar-heading" class="page-intro__title">Camina con nosotros.</h1>
-        <p class="page-intro__lead">
-          Elige cómo vincularte: aporte al Fondo Común de los 141&nbsp;niños, voluntariado en salud o alianza empresarial con Certificado de Donación (Art.&nbsp;257&nbsp;E.T.).
-        </p>
+      <div class="container">
+        <div class="page-intro__inner">
+          <p class="feature-band__kicker">Participación</p>
+          <h1 id="donar-heading" class="page-intro__title">Camina con nosotros.</h1>
+          <p class="page-intro__lead">
+            Elige cómo vincularte: aporte al Fondo Común de los 141&nbsp;niños, voluntariado en salud o alianza empresarial con Certificado de Donación (Art.&nbsp;257&nbsp;E.T.).
+          </p>
+        </div>
       </div>
     </section>
 
@@ -124,10 +126,13 @@
                   </div>
                 </div>
 
-                <div class="dest-bar" role="group" aria-label="Destino del aporte">
-                  <button type="button" class="dest-chip is-active" data-dest="fondo" aria-pressed="true">Fondo Común (141&nbsp;niños)</button>
-                  <button type="button" class="dest-chip" data-dest="vivienda" aria-pressed="false">Vivienda #9 de 75</button>
-                  <button type="button" class="dest-chip" data-dest="medica" aria-pressed="false">Próxima Brigada Médica</button>
+                <div class="dest-block">
+                  <span class="dest-block__label">Destino de tu aporte</span>
+                  <div class="dest-bar" role="group" aria-label="Destino del aporte">
+                    <button type="button" class="dest-chip is-active" data-dest="fondo" aria-pressed="true">Fondo Común</button>
+                    <button type="button" class="dest-chip" data-dest="vivienda" aria-pressed="false">Vivienda #9</button>
+                    <button type="button" class="dest-chip" data-dest="medica" aria-pressed="false">Brigada Médica</button>
+                  </div>
                 </div>
 
                 <div class="amount-grid" role="group" aria-label="Montos sugeridos">
